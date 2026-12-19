@@ -2,6 +2,8 @@
 
 I processed the same Sentinel-2 scene from 15 June 2025 twice, first on Windows and then in Docker. I used the supplied green, SWIR1 and SCL bands from `S2C_T34UDA_20250615T095047_L2A` for the area `[19.91, 50.04, 19.94, 50.06]`.
 
+I used PowerShell on Windows, so a few commands differed from the Bash examples in the lab guide. I used `Copy-Item` and `Rename-Item` to move the project and set `$env:PYTHONPATH` to run EO Processing directly from the supplied source folder.
+
 I built the Linux image from the EO Processing 1.4.0 starter and ran it offline with the input folder mounted read-only. Windows used Python 3.13.13 and the container used Python 3.12.16. Both had Rasterio 1.5.2 and GDAL 3.12.2.
 
 I registered the inputs in separate SQLite databases so Docker had to calculate its own results. With the threshold set to 0, both runs classified 586 pixels as water and passed QC. I ran [the comparison](comparison.json) on the two sets of GeoTIFFs. The validity and water masks matched exactly, and the largest difference in MNDWI across the 11,830 usable pixels was zero.
