@@ -2,15 +2,15 @@
 
 I processed the same Sentinel-2 scene from 15 June 2025 twice, first on Windows and then in Docker. I used the supplied green, SWIR1 and SCL bands from `S2C_T34UDA_20250615T095047_L2A` for the area `[19.91, 50.04, 19.94, 50.06]`.
 
-I used PowerShell on Windows, so a few commands differed from the Bash examples in the lab guide. I used `Copy-Item` and `Rename-Item` to move the project and set `$env:PYTHONPATH` to run EO Processing directly from the supplied source folder.
+In PowerShell I set `$env:PYTHONPATH` to the supplied `eo-processing` folder so I could run `python -m eo_processing` directly from `Lab09`. I created `native.sqlite`, registered the input files and used `native.json` to generate the batch manifest. I then ran the batch, checked the results with `assess` and generated the HTML report.
 
 I built the Linux image from the EO Processing 1.4.0 starter and ran it offline with the input folder mounted read-only. Windows used Python 3.13.13 and the container used Python 3.12.16. Both had Rasterio 1.5.2 and GDAL 3.12.2.
 
-I registered the inputs in separate SQLite databases so Docker had to calculate its own results. With the threshold set to 0, both runs classified 586 pixels as water and passed QC. I ran [the comparison](comparison.json) on the two sets of GeoTIFFs. The validity and water masks matched exactly, and the largest difference in MNDWI across the 11,830 usable pixels was zero.
+I repeated the same steps in Docker using `container.sqlite` and `container.json` so the two runs had separate catalogues and output folders. I ran `compare_runs.py` on both folders and saved the output to [comparison.json](comparison.json). With the threshold set to 0, both runs passed QC and classified 586 pixels as water. The validity and water masks matched exactly, and the largest difference in MNDWI across the 11,830 usable pixels was zero.
 
 ## Moving the project
 
-I copied `Krakow` to `Krakow moved` and renamed the original folder to `Krakow-original` so any link pointing back to the old location would break.
+I used `Copy-Item -Recurse` to copy the whole project to `Krakow moved`, including both databases and the output folders. Then I used `Rename-Item` to rename the original folder to `Krakow-original` so I could spot any links that still depended on the old path.
 
 From the copy, `status` still showed the same completed Docker attempt, `attempt-b0237de3415b4a1784ef3d14b04b7e7c`. The path in `container/batch.json` explains why. The project root is `..`, one directory above the manifest, so the program now reads `Krakow moved/container.sqlite`.
 
