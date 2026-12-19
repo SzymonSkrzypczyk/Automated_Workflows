@@ -1,36 +1,40 @@
-# Lab 09 | Kraków, 15 June 2025
+# Lab 9. Water detection in Kraków
 
-I ran EO Processing 1.4.0 twice on `S2C_T34UDA_20250615T095047_L2A` using the supplied Kraków subset (`[19.91, 50.04, 19.94, 50.06]`). I used Python 3.13.13 on Windows and 3.12.16 in the Linux container. Both had Rasterio 1.5.2 and GDAL 3.12.2.
+I processed the same Sentinel-2 scene from 15 June 2025 twice, first on Windows and then in Docker. I used the supplied green, SWIR1 and SCL bands from `S2C_T34UDA_20250615T095047_L2A` for the area `[19.91, 50.04, 19.94, 50.06]`.
 
-At a threshold of 0, both runs picked up 586 candidate water pixels. I got the same validity and water masks, and the largest absolute difference in MNDWI was 0 across all 11,830 usable pixels. Both passed QC. The [comparison](comparison.json) lists the native attempt first.
+I built the Linux image from the EO Processing 1.4.0 starter and ran it offline with the input folder mounted read-only. Windows used Python 3.13.13 and the container used Python 3.12.16. Both had Rasterio 1.5.2 and GDAL 3.12.2.
+
+I registered the inputs in separate SQLite databases so Docker had to calculate its own results. With the threshold set to 0, both runs classified 586 pixels as water and passed QC. I ran [the comparison](comparison.json) on the two sets of GeoTIFFs. The validity and water masks matched exactly, and the largest difference in MNDWI across the 11,830 usable pixels was zero.
 
 ## Moving the project
 
-I copied the working directory to `Krakow moved` and renamed the first one to `Krakow-original`. With the old path gone, `status` still reported **`attempt-b0237de3415b4a1784ef3d14b04b7e7c`** as complete. In `container/batch.json`, `project_root` is `..`, so the catalogue resolves to `Krakow moved/container.sqlite`.
+I copied `Krakow` to `Krakow moved` and renamed the original folder to `Krakow-original` so any link pointing back to the old location would break.
 
-SQLite returned `ok` with no foreign key violations. I checked the three raster links and the log in both the copied and regenerated HTML reports. All four opened from the moved directory. I also reran the comparison there, which checked the raster hashes against the original receipts.
+From the copy, `status` still showed the same completed Docker attempt, `attempt-b0237de3415b4a1784ef3d14b04b7e7c`. The path in `container/batch.json` explains why. The project root is `..`, one directory above the manifest, so the program now reads `Krakow moved/container.sqlite`.
 
-## Changing the threshold
+The database passed the integrity check with no foreign key violations. I regenerated the HTML report and checked the links in both versions. I could open all three GeoTIFFs and the attempt log from either report. I also reran `compare_runs.py` in the copy to verify the raster checksums.
 
-I reused the registered inputs in the moved `native.sqlite`. The query returned both attempts as `succeeded` with QC `accepted`.
+## Raising the MNDWI threshold to 0.15
+
+I used the inputs already registered in the copied `native.sqlite` and saved the new output in `threshold/`. I queried that database for both runs. Each had status `succeeded` and QC outcome `accepted`.
 
 | MNDWI threshold | Native attempt | Usable pixels | Water pixels | Candidate water area |
 |---:|---|---:|---:|---:|
 | 0.00 | `attempt-dc09cb96b3f14563bf1d49686a178dea` | 11,830 | 586 | 234,400 m² |
 | 0.15 | `attempt-aaa7c2b680334ff0b4b5cdfb20384e6d` | 11,830 | 463 | 185,200 m² |
 
-I compared the two native rasters pixel by pixel. The MNDWI values and validity masks stayed identical. The same 11,830 of 11,926 pixels inside the AOI (99.20%) passed the SCL and denominator checks.
+Raising the threshold removed 123 pixels from the water mask. Each pixel covers 20 × 20 m, so the estimated water area dropped by 49,200 m² (4.92 ha).
 
-The threshold only comes in after calculating `(green - SWIR1) / (green + SWIR1)`. The 123 pixels with `0 < MNDWI <= 0.15` still have observations, but they no longer count as water. At 20 × 20 m per pixel that accounts for the whole 49,200 m² difference. Both masks come from the same scene, so this tells me how sensitive the estimate is to the cutoff.
+I checked the index and validity rasters pixel by pixel. Both stayed the same, with 11,830 usable pixels out of 11,926 in the study area (99.20%). The program calculates MNDWI as `(green - SWIR1) / (green + SWIR1)` before applying the cutoff. Pixels with `0 < MNDWI <= 0.15` therefore still have a valid measurement, but only the first run counts them as water.
 
-## Group handoff | Urban Surface Spectral Profile
+## Group project
 
-I picked the Kraków 2020 vs. 2025 comparison. I copied `PRODUCT.md` and `figures/` from revision `62f3275` into `Urban profile/` and opened all three PNGs through the relative paths in the copied Markdown. They matched the originals byte for byte. A partner still needs to open the copy on another machine and check Figure 1 against the table (mean MNDWI of −0.367 in 2020 and −0.381 in 2025).
+For our Kraków comparison between 2020 and 2025, I copied `PRODUCT.md` and `figures/` into a separate folder called `Urban profile/`. I followed the relative links in the copied file and opened all three figures. Each PNG matched the original byte for byte. I tested this locally. The partner check is still pending.
 
-For a rerun I'd also take the following files. The published figures and write-up alone don't include the processing environment or catalogue.
+The copy is enough to read the results. To reproduce Figure 1, I'd also pack the following with it.
 
-- The exact processing scripts at the revision used to make the figures, any custom index plugins and their registration files, and the Python environment lock with NumPy, Rasterio, GDAL, PROJ and Matplotlib versions.
-- The closed catalogue with scene IDs, input checksums, batch manifests, attempts and QC results. I'd keep the configs for the Kraków box (`[19.90, 50.03, 19.98, 50.09]`), 20 m EPSG:32634 grid, reflectance calibration, SCL exclusions and shared valid mask.
-- The STAC metadata and green, red, NIR, SWIR1 and SCL subsets for `S2A_T34UDA_20200701T095501_L2A` and `S2C_T34UDA_20250702T094650_L2A`. These cover the three indices in Figure 1. I'd keep the index GeoTIFFs, masks and change layers alongside the plots so someone can check individual pixels.
+- The scripts used to generate the figure, any custom index plugins and their registration files, and the environment file with the exact Python, NumPy, Rasterio, GDAL, PROJ and Matplotlib versions.
+- The SQLite catalogue, batch manifests, input checksums, attempt logs and QC reports. The configs need to preserve the Kraków extent (`[19.90, 50.03, 19.98, 50.09]`), 20 m grid in EPSG:32634, reflectance calibration and SCL exclusions.
+- The STAC metadata and green, red, NIR, SWIR1 and SCL subsets for `S2A_T34UDA_20200701T095501_L2A` and `S2C_T34UDA_20250702T094650_L2A`. I'd include the index GeoTIFFs, the mask of pixels valid in both years and the change maps so we can check individual values behind the plots.
 
-For a large InSAR project I'd keep the georeferenced phase or displacement layers, coherence, validity mask, pair dates, reference point, units and QC report together for viewing. To repeat processing I'd also need the original SLC pairs, orbit files, DEM, any correction grids, processing graph, plugins and matching software versions.
+For a large InSAR archive, I'd keep the georeferenced phase or displacement maps, coherence layer, validity mask and QC report together with the acquisition dates, units and reference point. To rerun the processing I'd also need the original SLC pairs, orbit files, DEM, correction grids, processing graph, plugins and software versions.
