@@ -1,41 +1,11 @@
-# Lab 06 investigation
+# Lab 08
 
-Name and package version:
+![Katowice transect](katowice.png)
 
-## Common exercise
+My first two profiles were empty. The reference area was in component 13 and the transect didn't cross it, so I moved the reference area to component 10 (18.62–18.63°E, 50.06–50.07°N)
 
-Expected requests, first-run attempts, second-run attempts:
+In [assessments 3 and 4](query1.csv) I increased the minimum coherence from 0.35 to 0.55 and the number of usable pixels dropped from 374,591 to 258,299. The attempt ID stayed the same as I only ran QC again. Both were below the required 15% coverage
 
-Why six requests are not six acquisition dates:
+At 4.82 km the point around −22 mm stayed in both profiles. Its coherence was 0.552, so it barely passed the second threshold. The point at 4.74 km had a coherence of 0.367 and dropped out. I wouldn't assume the whole area moved by 22 mm based on that one point
 
-How a third input band enters the processing interface:
-
-Cloudy/clear river comparison: raw coverage, usable coverage, candidate water area:
-
-What disabling cloud screening changed, and what this means scientifically:
-
-Effect of changing the MNDWI threshold; request identity evidence:
-
-QC policy change: assessment IDs before/after, and processing-attempt count:
-
-One useful SQL query and what its actual output tells me:
-
-## My scientific product
-
-Question and link to the science plan:
-
-Exact commands for acquisition/registration, planning, processing, assessment and report:
-
-Input bundle: manifest path, source item IDs, band list, checksums and where the retained subset files can be accessed:
-
-Extension path/version, configuration paths and frozen manifests:
-
-Repeat/reuse evidence and changed-request evidence:
-
-Independent check, expected result, measured result and interpretation:
-
-Scientific finding, usable coverage and a suspected false detection or limitation:
-
-Core verification result:
-
-Assistance used and how I verified it:
+I ran the 20 December 2019 and 1 January 2020 pair in the same workspace. [Query 2](query2.csv) shows that the split and orbit correction for 20 December took 12.781 s the first time and 0.265 s to reuse in the second run. SNAP only had to do this step for 1 January, but it had to calculate the interferogram again as the pair changed
