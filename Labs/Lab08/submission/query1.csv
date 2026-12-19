@@ -1,0 +1,5 @@
+attempt_id,backend,reference_day,secondary_day,assessment_id,minimum_coherence,usable_pixels,component,valid_percent,outcome
+attempt-2af55c4a6dd449c9a8fab1984ac01028,snap,2019-12-08,2019-12-20,1,0.35,199058,13,4.48,rejected
+attempt-2af55c4a6dd449c9a8fab1984ac01028,snap,2019-12-08,2019-12-20,2,0.55,130711,13,2.94,rejected
+attempt-2af55c4a6dd449c9a8fab1984ac01028,snap,2019-12-08,2019-12-20,3,0.35,374591,10,8.44,rejected
+attempt-2af55c4a6dd449c9a8fab1984ac01028,snap,2019-12-08,2019-12-20,4,0.55,258299,10,5.82,rejected
