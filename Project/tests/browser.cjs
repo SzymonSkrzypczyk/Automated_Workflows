@@ -19,6 +19,27 @@ const path = require("node:path");
     };
     await show(null,"Latest accepted observations");
     await page.waitForSelector(".map .main-svg");
+    const checkBars = async () => {
+      const bars = await page.locator(".ledger .score").evaluateAll(scores =>
+        scores.map(score => {
+          const track = score.querySelector(".bar");
+          const {x,width} = track.getBoundingClientRect();
+          const {left,right} = track.firstChild.getBoundingClientRect();
+          return {
+            value:Number(score.querySelector("b").textContent),
+            zero:x+width/2, left, right,
+            tick:getComputedStyle(track,"::after").width
+          };
+        })
+      );
+      assert.equal(bars.length,9);
+      for (const {value,zero,left,right,tick} of bars) {
+        assert.equal(tick,"1px");
+        assert.ok(Math.abs((value < 0 ? right : left)-zero) < 1);
+        assert.ok(value < 0 ? left < zero : right > zero);
+      }
+    };
+    await checkBars();
     const capture=async (name) => {
       await page.evaluate(async () => {
         await document.fonts.ready;
@@ -75,8 +96,11 @@ const path = require("node:path");
       console.log(f.suggestedFilename());
     }
     await page.locator(".scene-files summary").first().click();
-    await page.locator("#index label").nth(1).click();
-    await show(null,"NDBI mean");
+    for (const [position,index] of [[2,"MNDWI"],[1,"NDBI"]]) {
+      await page.locator("#index label").nth(position).click();
+      await show(null,index+" mean");
+      await checkBars();
+    }
     await page.locator("#content a").first().click();
     await show(null,"Provenance");
     await show(null,"Seasonal check");

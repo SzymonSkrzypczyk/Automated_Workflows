@@ -85,11 +85,20 @@ def overview(idx, selected):
             title="View " + r["city"],
             className="city-name" + (" selected" if r == chosen else ""),
         )
+        # All rows share a symmetric scale with zero at the centre.
+        offset = 50 * mean / scale
         marker = html.I(
-            style={"width": f"{100 * abs(mean) / scale}%", "background": COLORS[idx]}
+            style={
+                "left": f"{50 + min(0, offset)}%",
+                "width": f"{abs(offset)}%",
+                "background": COLORS[idx],
+            }
         )
         score = html.Div(
-            [html.Div(marker, className="bar"), html.B(f"{mean:+.3f}")],
+            [
+                html.Div(marker, className="bar", **{"aria-hidden": "true"}),
+                html.B(f"{mean:+.3f}"),
+            ],
             className="score",
         )
         ranking.append(
@@ -110,7 +119,7 @@ def overview(idx, selected):
                     html.H2("Latest accepted observations"),
                     table(["City", idx + " mean", "Acquired", "Clear", "QC"], ranking),
                     note(
-                        "Select a city, then drag the divider to compare imagery with the index. Expand shows the full scene."
+                        "Bars extend from zero. Select a city and drag the divider to compare imagery with the index."
                     ),
                 ],
                 className="ledger",
