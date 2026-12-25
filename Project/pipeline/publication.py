@@ -69,6 +69,26 @@ def expected(cases, years, withhold=None):
     return rows
 
 
+def blocking_errors(cases):
+    """Keep calibration holds as evidence when a different scene passed QC."""
+    accepted = {
+        (r["city"], r["year"])
+        for r in cases
+        if r.get("priority") and r["state"] == "accepted"
+    }
+    return [
+        c
+        for c in cases
+        if c.get("error")
+        and not (
+            c["state"] == "review"
+            and c.get("priority")
+            and not c.get("hashes")
+            and (c["city"], c["year"]) in accepted
+        )
+    ]
+
+
 def preview(folder, row, previous=None):
     arrays = layers(row)
     # Exact pixel samples every third row/column. All statistics use original pixels.
@@ -142,7 +162,7 @@ def publish(measured, years, start, inventory, day=None, replay=None):
         )
     db.close()
     save(DATA / "reports" / run / "summary.json", data["reports"])
-    failed = [c for c in cases if c.get("error")]
+    failed = blocking_errors(cases)
     if not replay:
         save(DATA / "reports" / "failures.json", {"run": run, "cases": failed})
     if not replay and not failed:

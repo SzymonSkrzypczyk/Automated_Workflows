@@ -5,7 +5,8 @@ from concurrent.futures import ThreadPoolExecutor
 from .acquisition import batch
 from .discovery import discover
 from .preparation import screen
-from .quality import select
+from .processing import process
+from .quality import assess, select
 from .settings import CFG, CITIES, DATA, QC, save
 
 
@@ -15,6 +16,44 @@ def inspect(scene):
             scene.update(screen(scene))
         except Exception as exc:
             scene["error"] = str(exc)
+
+
+def measure(selected, start, candidates=()):
+    """Run full QC in rounds, acquiring at most one new scene per failed city-year."""
+    measured = {}
+    pending = selected
+    while pending:
+        # A reference scene may already have been measured in the first round.
+        fresh = [s for s in pending if (s["city"], s["id"]) not in measured]
+        batch([s for s in fresh if not s.get("error")], ["scl", *CFG["bands"]])
+        retry = set()
+        for scene in pending:
+            key = scene["city"], scene["id"]
+            if key not in measured:
+                measured[key] = process(scene)
+            if not scene.get("priority") or not candidates:
+                continue
+            row = measured[key]
+            row["priority"] = True
+            # Technical failures still block publication. Only scientific
+            # rejections and reviews trigger a search for a different date.
+            if assess(row)[0] in ("rejected", "review"):
+                retry.add((scene["city"], scene["year"]))
+        if not retry:
+            break
+        remaining = [
+            s
+            for s in candidates
+            if (s["city"], s["year"]) in retry
+            and s["full"]
+            and not s.get("error")
+            and not measured.get((s["city"], s["id"]), {}).get("priority")
+        ]
+        _, picks = select(remaining, starts=[start])
+        pending = list(picks.values())
+        for scene in pending:
+            scene["priority"] = True
+    return list(measured.values())
 
 
 def inventory(years, refresh=False, starts=None):

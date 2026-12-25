@@ -36,11 +36,9 @@ def run():
             sys.executable,
             [sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", "tests"],
         )
-    from .acquisition import batch
     from .catalogue import connect
-    from .processing import process
     from .publication import current, publish, verify_bundle
-    from .selection import inventory
+    from .selection import inventory, measure
 
     years = CFG["years"].copy()
     old = []
@@ -102,16 +100,25 @@ def run():
                 return
             # Rehydrate the pinned baseline before appending full-resolution comparisons.
             pinned = load(lock)["scenes"]
-            batch(pinned, ["scl", *CFG["bands"]])
-            old = [process(s) for s in pinned]
+            old = measure(pinned, start)
         else:
             db = connect()
-            old = [
-                json.loads(r[0])
+            # Selection roles and attempt order belong to this release. A
+            # reference may have become a ranked replacement on a later run.
+            measurements = {
+                r["attempt"]: json.loads(r["result"])
                 for r in db.execute(
-                    "SELECT result FROM measurements JOIN assessments USING(attempt) WHERE run=?",
+                    "SELECT attempt,result FROM measurements JOIN assessments USING(attempt) WHERE run=?",
                     (data["run"],),
                 )
+            }
+            old = [
+                dict(
+                    measurements[c["attempt"]],
+                    priority=bool(c.get("priority")),
+                    reference=bool(c.get("reference")),
+                )
+                for c in data["cases"]
             ]
             db.close()
         if args.command != "update":
@@ -124,8 +131,6 @@ def run():
             return
         years = sorted(set(years + [args.year]))
         start, selected, items = inventory([args.year], True, [start])
-        ids = {s["id"] for s in selected}
-        old = [m for m in old if m["id"] not in ids]
     elif args.command == "discover":
         start, selected, items = inventory(years)
     else:
@@ -133,8 +138,10 @@ def run():
         selected = pinned["scenes"]
         start = pinned["start"]
         items = selected
-    batch([s for s in selected if not s.get("error")], ["scl", *CFG["bands"]])
-    measured = [process(s) for s in selected]
+    measured = measure(selected, start, items if args.command != "rebuild" else ())
+    if args.command == "update":
+        ids = {(m["city"], m["id"]) for m in measured}
+        old = [m for m in old if (m["city"], m["id"]) not in ids]
     publish(old + measured, years, start, items, args.date)
     if args.command in ("discover", "update"):
         fields = (
@@ -153,7 +160,11 @@ def run():
             DATA / "published" / "scenes.lock.json",
             dict(
                 start=start,
-                scenes=[{k: m[k] for k in fields if k in m} for m in old + measured],
+                scenes=[
+                    {k: m[k] for k in fields if k in m}
+                    for m in old + measured
+                    if not m.get("error")
+                ],
             ),
         )
 

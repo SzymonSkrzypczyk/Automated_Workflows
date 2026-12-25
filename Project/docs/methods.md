@@ -12,7 +12,7 @@ Before processing a summer, search for items whose footprint contains the comple
 
 Discovery screened 1,874 full-footprint SCL windows. Day zero is 1 June. For every possible start from 0 to 46, consider dates through start + 45 inclusive. Within each city-year choose the highest clear fraction at or above 0.80, breaking ties by earlier date and then lexicographic item ID. Maximize the number of eligible city-years, then the sum of clear fractions, then prefer the earliest window. Offset 8 won. The four reference cases are assessed separately. The original Kraków and Rzeszów 2020 acquisitions were 52 days apart, which fails the seasonal comparison rule even though both scenes are clear.
 
-This selection optimizes the **SCL estimate**. The stricter six-band gate is applied after downloading the winning scenes. A subsequent failure is withheld for inspection. Later updates use the existing shared window to preserve comparability. No cloud-free annual composite or temporal interpolation is used.
+The first selection uses the **SCL estimate**. During discovery and updates, if the full checks reject a scene or flag it for review, the pipeline tries the next eligible scene for that city and summer. It keeps the same seasonal window and ranking rules, stopping at the first accepted scene or when candidates run out. The QC centre retains the unsuccessful attempts. Technical failures still block publication. A pinned rebuild uses only the locked scenes.
 
 ## Reusing the labs
 
