@@ -1,0 +1,51 @@
+# Urban Atlas · Sentinel-2 over nine Polish cities
+
+Explore 54 accepted urban-core observations from 2020–2025. Compare NDVI, NDBI and MNDWI, inspect reflectance and cloud masks, or review the evidence for a specific acquisition.
+
+## Run locally
+
+Use Docker Desktop with Linux containers (tested on Windows, Linux amd64). Keep this repository intact. The build copies the unchanged EO Processing 1.4.0 package from the sibling Labs directory. No local Python, API token, external database or map service is required.
+
+```powershell
+Set-Location Project
+docker compose up --build -d
+```
+
+Open [localhost:8050](http://localhost:8050). The first build needs internet access to install the pinned environment. The bundled snapshot works offline after that. Stop with `docker compose down`.
+
+**Storage.** The default workspace is `D:/Automated_Workflows`. Docker image layers use Docker's configured storage. To change the workspace, define an absolute `URBAN_DATA` in a local `.env` before starting Compose. On Linux or macOS use a native path such as `URBAN_DATA=/home/user/urban-data`. The app reads that mount in read-only mode. Processing writes to it. Run one pipeline command at a time.
+
+## Reproduce, check and update
+
+Run these commands from this directory. The web service reads one verified release at startup. Restart it after publishing to see a new release.
+
+| Command | Result |
+| --- | --- |
+| `docker compose run --rm pipeline test` | Run the automated suite, including reference scenes and offline Dash views |
+| `docker compose run --rm pipeline rebuild` | Reproduce the pinned 59 attempts and 135 paired comparisons from the public archive or verified cache |
+| `docker compose run --rm pipeline qc --date 2025-08-31` | Regenerate weekly, monthly, quarterly and annual QC for the periods containing this UTC date |
+| `docker compose run --rm pipeline replay --city Kraków --year 2025` | Withhold one observation in a separate report without changing the displayed release |
+| `docker compose run --rm pipeline update --year 2026` | Search an additional summer in the existing seasonal window. A first update also restores the baseline rasters if needed |
+| `docker compose run --rm pipeline discover` | Re-select the 2020–2025 baseline from the summer inventories. A fresh workspace downloads all candidate classification windows |
+| `docker compose restart web` | Load the most recent published revision |
+
+A baseline rebuild or discovery sets the active release back to 2020–2025. Earlier releases remain in the workspace. Use an empty workspace for an independent reproduction. Rerun a failed command to reuse completed, verified windows. A technical failure exits with a nonzero status and retains the previous release. A rejected scientific observation is a valid pipeline outcome.
+
+## Files and evidence
+
+- [Scientific brief and measured results](PRODUCT.md) and [implementation notes](docs/methods.md)
+- [Pinned scenes and input checksums](config/scenes.lock.json), [QC thresholds](config/qc.json) and [city centres](config/cities.json)
+- [Observation table](snapshot/observations.csv), [QC report](snapshot/report.html) and [machine-readable evidence](snapshot/report.json)
+
+The workspace contains STAC items in `stac/`, small native windows and receipts in `inputs/`, intermediate inventories in `cache/`, and the SQLite history in `catalogue/urban.sqlite`. Each directory under `rasters/` contains a full-resolution five-layer GeoTIFF and measurement receipt. The band order is NDVI, NDBI, MNDWI, SCL, validity. Each `published/<run>/` contains the JSON, HTML, CSV, preview arrays and SHA-256 manifest. The active pointer is `published/current.json`. Summary reports and failure notices are in `reports/`. Before the first rebuild, offline QC and replay write standalone reports under `reports/snapshot-qc` and `reports/snapshot-replay`.
+
+To change QC thresholds, edit the configuration, rebuild the image with `docker compose build web`, run `pipeline qc` through Compose and recreate the web service with `docker compose up -d`. Reassessment uses stored measurements. A policy change requires an initial local rebuild. Changing the seasonal window also warrants a fresh discovery to optimize the chosen dates.
+
+## Open-house walkthrough
+
+1. On **Overview**, switch among the three indices. Open **Inspect** beside a city to trace a value to the exact scene, grid, SCL counts and calibration.
+2. On **Compare**, choose a summer and cities, rank by coverage or index and download the filtered CSV. **Maps** lets you inspect individual sampled pixels with an SCL or validity overlay.
+3. On **Trends**, check whether a shift coincides with a band reflectance shift or a legacy collection marker. On **Change**, compare two years on common valid pixels.
+4. In **QC centre**, find Wrocław on 1 June 2022. Decide whether to publish it. Compare the masks, inspect the original 52-day pair and expand the missing-observation replay. The evidence explains why an observation may be withheld even when the code ran successfully.
+
+Optional browser regression tests use Node with Playwright available on the module path. Set `CHROME` to an installed Chrome executable and `TEST_OUTPUT` to a writable directory on D:, then run `node tests/browser.cjs` with the baseline dashboard running. The application and Python tests run entirely in Docker.

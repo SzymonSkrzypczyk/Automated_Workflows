@@ -1,0 +1,60 @@
+// Run against the local Compose service with Playwright available to Node.
+const {chromium} = require("playwright");
+const assert = require("node:assert/strict");
+const path = require("node:path");
+(async () => {
+  const output = path.resolve(process.env.TEST_OUTPUT || "D:/Automated_Workflows/cache");
+  const browser = await chromium.launch({executablePath:process.env.CHROME, downloadsPath:output});
+  try {
+    const page = await browser.newPage({acceptDownloads:true,viewport:{width:1440,height:1000}});
+    const errors = [];
+    page.setDefaultTimeout(15000);
+    page.on("pageerror",err=>errors.push(err.message));
+    page.on("response",r=>{if(r.status()>=400) errors.push(r.status()+" "+r.url())});
+    await page.goto("http://127.0.0.1:8050");
+    const show = async (label, text) => {
+      if(label) await page.getByRole("link",{name:label,exact:true}).click();
+      await page.getByText(text,{exact:false}).first().waitFor();
+      console.log(text);
+    };
+    await show(null,"Latest accepted observations");
+    await page.waitForSelector(".map .main-svg");
+    await page.screenshot({path:path.join(output,"overview.png")});
+    await page.locator("#index label").nth(1).click();
+    await show(null,"NDBI mean");
+    await page.locator("#content a").first().click();
+    await show(null,"Provenance");
+    await show(null,"Seasonal check");
+    await show("Compare","NDBI ranking");
+    await page.locator("#cities .Select-value-icon").first().click();
+    await show(null,"8 of 8 selected");
+    const dl=page.waitForEvent("download");
+    await page.locator("#download").click();
+    const file=await dl;
+    assert.equal(file.suggestedFilename(),"urban-cores-2025.csv");
+    assert.equal(await file.failure(),null);
+    const saved=path.join(output,"browser-export.csv");
+    await file.saveAs(saved);
+    assert.equal(require("node:fs").readFileSync(saved,"utf8").trim().split("\n").length,9);
+    await show("Maps","Overlay");
+    await page.locator("#overlay").click();
+    await page.getByText("Valid pixels",{exact:true}).click();
+    await page.waitForFunction(()=>document.querySelector("#content .js-plotly-plot")?.data?.length===2);
+    await show("Trends","Mean surface reflectance");
+    await show("Change","Common pixels");
+    await page.waitForSelector("#content .heatmaplayer image");
+    await page.waitForTimeout(1000);
+    await page.screenshot({path:path.join(output,"change.png")});
+    await show("QC centre","Insufficient clear coverage");
+    await show(null,"Routine reports");
+    await page.getByText("Simulate a missing summer").click();
+    await show(null,"Withhold 2025");
+    assert.equal((await page.request.get("http://127.0.0.1:8050/export/report.json")).status(),200);
+    await page.setViewportSize({width:390,height:844});
+    await show("Overview","Latest accepted observations");
+    await page.waitForTimeout(800);
+    await page.screenshot({path:path.join(output,"mobile.png")});
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth+1));
+    assert.deepEqual(errors,[]);
+  } finally {await browser.close()}
+})().catch(err=>{console.error(err);process.exitCode=1});
