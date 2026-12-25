@@ -1,6 +1,7 @@
 """Derive the public dataset from measured evidence. Publish only verified revisions."""
 
 import json
+import shutil
 from datetime import UTC, date, datetime
 from uuid import uuid4
 
@@ -8,6 +9,7 @@ import numpy as np
 
 from .catalogue import connect, record
 from .comparison import comparisons
+from .imagery import gallery_name, render
 from .processing import layers
 from .quality import assess
 from .reporting import report, summary
@@ -67,11 +69,22 @@ def expected(cases, years, withhold=None):
     return rows
 
 
-def preview(folder, row):
+def preview(folder, row, previous=None):
     arrays = layers(row)
     # Exact pixel samples every third row/column. All statistics use original pixels.
     if row["state"] != "accepted":
         arrays = {k: arrays[k] for k in ("scl", "valid")}
+    elif row.get("priority"):
+        name = gallery_name(row)
+        # A report-only assessment can reuse verified imagery even after raw
+        # subsets have been archived. A rebuild always renders fresh imagery.
+        if previous and name in previous[1]:
+            source = previous[0] / name
+            if checksum(source) != previous[1][name]:
+                raise ValueError(f"Unverified preview {name}")
+            shutil.copyfile(source, folder / name)
+        else:
+            render(folder / name, row, arrays)
     np.savez_compressed(
         folder / (row["attempt"] + ".npz"),
         **{k: v[::3, ::3] for k, v in arrays.items()},
@@ -99,9 +112,13 @@ def publish(measured, years, start, inventory, day=None, replay=None):
     pairs = comparisons(rows)
     folder = DATA / "published" / run
     folder.mkdir(parents=True)
+    previous = None
+    if not inventory:
+        source = current()
+        previous = source, load(source / "checksums.json")
     for r in cases:
         if r["execution"] == "succeeded":
-            preview(folder, r)
+            preview(folder, r, previous)
     with connect() as db:
         record(db, run, inventory, measured, cases, rows, pairs, QC)
         data = dict(
