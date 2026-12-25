@@ -82,3 +82,5 @@ All nine 2022 scenes came from the fallback collection `sentinel-2-l2a` and pass
 4. In **QC centre**, find Wrocław on 1 June 2022. Decide whether to publish it. Compare the masks, inspect the original 52-day pair and expand the missing-observation replay. The evidence explains why an observation may be withheld even when the code ran successfully.
 
 Optional browser regression tests use Node with Playwright available on the module path. Set `CHROME` to an installed Chrome executable and `TEST_OUTPUT` to a writable directory on D:, then run `node tests/browser.cjs` with the baseline dashboard running. The application and Python tests run entirely in Docker.
+
+Run `node tests/indices.cjs` to compare the live charts, rankings and CSV exports with the bundled 2020–2025 results. After a baseline rebuild, `docker compose run --rm --entrypoint python pipeline -m pytest -q -p no:cacheprovider tests/verify_indices.py` also checks the three formulas against the cached bands, maps and paired changes. Both checks expect the baseline release to be active.

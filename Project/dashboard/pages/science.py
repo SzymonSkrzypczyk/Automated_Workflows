@@ -185,6 +185,8 @@ def compare(cities, year, idx, sort):
         )
     bars.update_yaxes(autorange="reversed", automargin=True)
     bars.update_xaxes(zerolinecolor="#879993")
+    # Reserve room for MNDWI even when Plotly measures before the font loads.
+    bars.update_layout(legend_entrywidth=56)
     heat = go.Figure(
         go.Heatmap(
             x=list(INDICES),
