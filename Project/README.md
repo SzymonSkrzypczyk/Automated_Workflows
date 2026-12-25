@@ -56,6 +56,20 @@ The workspace contains STAC items in `stac/`, small native windows and receipts 
 
 To change QC thresholds, edit the configuration, rebuild the image with `docker compose build web`, run `pipeline qc` through Compose and recreate the web service with `docker compose up -d`. Reassessment uses stored measurements. A policy change requires an initial local rebuild. Changing the seasonal window also warrants a fresh discovery to optimize the chosen dates.
 
+## Scientific conclusions
+
+In 2025 I found the highest mean NDVI in Lublin (0.532) and the lowest in Warszawa (0.404). The images were taken just one day apart. The SCL mask classified 63% of pixels in Lublin as vegetation, compared with 42% in Warszawa. This helps explain the difference.
+
+Gdańsk had a higher mean MNDWI than Lublin (−0.332 vs −0.396). Open water may partly explain this, as the mask identified water in 3.5% of pixels in Gdańsk and only 0.1% in Lublin.
+
+## Limitations and uncertainty
+
+In Lab 10, Kraków’s mean NDVI fell slightly from 2020 to 2025. Using June scenes and only pixels valid in both years, I got an increase of 0.035. With one image per summer, rainfall and the stage of plant growth can affect the comparison.
+
+The 0.08° × 0.06° boxes cover only the city centres. A large park or river can influence the average, and a single 20 m pixel can mix trees, roads and roofs.
+
+All nine 2022 scenes came from the fallback collection `sentinel-2-l2a` and passed QC. I relied on the provider’s metadata stating that the reflectance offset was already applied, so I would treat jumps seen only in 2022 with caution.
+
 ## Open-house walkthrough
 
 1. On **Overview**, switch among the three indices. Open **Inspect** beside a city to trace a value to the exact scene, grid, SCL counts and calibration.
