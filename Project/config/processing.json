@@ -1,0 +1,10 @@
+{
+  "years": [2020,2021,2022,2023,2024,2025],
+  "bands": ["blue","green","red","nir","swir16","swir22"],
+  "crs": "EPSG:32634", "resolution": 20, "epsilon": 1e-6,
+  "keep_scl": [4,5,6],
+  "references": {
+    "Kraków": ["S2A_T34UDA_20200701T095501_L2A","S2C_T34UDA_20250702T094650_L2A"],
+    "Rzeszów": ["S2B_T34UEA_20200822T094034_L2A","S2A_T34UEA_20250813T094043_L2A"]
+  }
+}

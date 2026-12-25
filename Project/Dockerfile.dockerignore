@@ -1,0 +1,8 @@
+**
+!Labs/eo-processing/eo_processing/**
+!Project/**
+**/__pycache__
+**/.pytest_cache
+**/.ruff_cache
+**/.env
+**/work
