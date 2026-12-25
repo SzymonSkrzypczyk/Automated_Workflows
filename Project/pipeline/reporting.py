@@ -49,7 +49,7 @@ def report(folder, data):
     with (folder / "observations.csv").open(
         "w", encoding="utf-8", newline=""
     ) as stream:
-        writer = csv.DictWriter(stream, fields, extrasaction="ignore")
+        writer = csv.DictWriter(stream, fields, extrasaction="ignore", lineterminator="\n")
         writer.writeheader()
         for row in data["observations"]:
             writer.writerow(
