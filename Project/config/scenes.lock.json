@@ -1,0 +1,1128 @@
+{
+  "start": 8,
+  "scenes": [
+    {
+      "city": "Warszawa",
+      "year": 2020,
+      "id": "S2A_T34UDC_20200628T094036_L2A",
+      "date": "2020-06-28",
+      "cloud": 1.996372,
+      "collection": "sentinel-2-c1-l2a",
+      "full": true,
+      "priority": true,
+      "hashes": {
+        "scl": "7b2a3f8572721c85e06e20e7fe65683f95be801cc79749ba1305f95fa42f0223",
+        "blue": "215bc5a36f0661a68cee2f5e21e5ff15f48d229f40386fbd902768ec90c6beba",
+        "green": "eacc6a8e1d7d79f2f810965252eddc0809005ab9bf03c3a2db5455a89e235264",
+        "red": "ab683e529e389c51778dae652955064e88a5749b1fa599aed6e2795b0206a19a",
+        "nir": "29abff06531abd5c3886ad08c053307de9b1341b8305a9f0112ddde7e36d242b",
+        "swir16": "83dd169cc19e7edd58e9008fb6c1cf3db77838ded8975745948b035202baab54",
+        "swir22": "7f5267feeb662165af014bbc18d0c058a4f6d0a51ba0585f6f0d44b931dc66ce"
+      }
+    },
+    {
+      "city": "Warszawa",
+      "year": 2021,
+      "id": "S2B_T34UDC_20210708T094032_L2A",
+      "date": "2021-07-08",
+      "cloud": 56.844181,
+      "collection": "sentinel-2-c1-l2a",
+      "full": true,
+      "priority": true,
+      "hashes": {
+        "scl": "db5729939f7550b8477a33219070a8b56286870a2c07f225d8e524241aaf7c63",
+        "blue": "a43c30cf512f2cd4f96ae5a9e452153a535de75336a3477b0efc143abba12ca7",
+        "green": "c7dd8268fd4242b01fdb4d7d90291c43c0fa30d89e697ad932d5986f15be89be",
+        "red": "d2bb8e2dc60a690d2176fcc010b8a004d0f92817c216c3db220c636fcc82b5f8",
+        "nir": "ba7f28135dc182869374787232d4d36ca5167a4726faf51768a2bdae29791642",
+        "swir16": "726626915716adc8a15895258c14e823254b02d09163eb3b09eedcc519b0e97c",
+        "swir22": "769c641b1431413e3d94afda6621f9668b772f353cd630b13325e02b0c85b6c9"
+      }
+    },
+    {
+      "city": "Warszawa",
+      "year": 2022,
+      "id": "S2A_34UDC_20220628_0_L2A",
+      "date": "2022-06-28",
+      "cloud": 34.619564,
+      "collection": "sentinel-2-l2a",
+      "full": true,
+      "priority": true,
+      "hashes": {
+        "scl": "091194d1ec9ebeb7e777024bda662e566ecb2b1c5a3746b346f0e948fda15787",
+        "blue": "6599c78ed0ab88d974a73c77b886d1bb12667e838ed7b61b7aa5b4cc6e0188aa",
+        "green": "1c41b6dd7c3a4485080db625058dfa08d2d24a5ac83e419e35cbeb58593e4d6a",
+        "red": "9f51c52f6ed1cab77223708712e3adbff789ea87a55855ee925a7143b00d2424",
+        "nir": "5098772d967bf2124e7b6241ec72d7458b3edf05ba9ced446e0740fc7729fd7e",
+        "swir16": "d248db50f60a03c8cb6284b9fc3400a8452e9a3fa8a96a2e9bc7458421b27ca3",
+        "swir22": "aedc7b09625787a7c774895e6f8a8472ec1fdabef44dc551c9881033e1f42e9c"
+      }
+    },
+    {
+      "city": "Warszawa",
+      "year": 2023,
+      "id": "S2B_T34UDC_20230611T094803_L2A",
+      "date": "2023-06-11",
+      "cloud": 11.362759,
+      "collection": "sentinel-2-c1-l2a",
+      "full": true,
+      "priority": true,
+      "hashes": {
+        "scl": "5c271725a022e5e6cc4f7e41d047419e83702bf8ad15f512049eb6cf45f6d03d",
+        "blue": "8eb0170008e08ed8571f9d98a57eadf84189462b1a8fe7a3431e09db76b72d40",
+        "green": "b67df8051e04ce54067ed08eb24bc245d120ec961f05d9ce2a26994ee537c0c3",
+        "red": "f8158cd7f995e5eb445cb0e43b531ba3f3211057600ba404faa41ee16750971d",
+        "nir": "e09e246167a370b34da89c8c9bb81fb72dd4057e14c49fc5b16cba74f59dadc0",
+        "swir16": "0f3b0b8a8b6cdd4007855db32daa0a27dba37b64f9394e3ef9418e238efc06b1",
+        "swir22": "d6a767cb5ab4133953cb0ca3ad6a3b60d0e251e7d0add8b5e452d00ca528706e"
+      }
+    },
+    {
+      "city": "Warszawa",
+      "year": 2024,
+      "id": "S2A_T34UDC_20240617T094036_L2A",
+      "date": "2024-06-17",
+      "cloud": 3.548647,
+      "collection": "sentinel-2-c1-l2a",
+      "full": true,
+      "priority": true,
+      "hashes": {
+        "scl": "21e6b36de162b171ff98385ac5fc2595334c43d6549ba1c00d8bb151ce3e58eb",
+        "blue": "da1590dfba880a926f6c0449369a09f7fabbefac3932d10734e4670dcf112759",
+        "green": "e4d3a30eda3e3dd0f89b4fc394d31fd1c80bcbb02d4cda49aec4d661ad1fef4f",
+        "red": "6541628ebea55a189671fea50fb5efec1da92f920dd80421f43348c9b41370e3",
+        "nir": "7e70d827439e2b0d6e7bf2df8d590380c89164043c788c6ac0c9380075c0e206",
+        "swir16": "2cf6ca4623d4d0372c8964552297909d9c85d9b3e631b7671c31ed7a65da7275",
+        "swir22": "d2183c76a7f7f8170ed4750d4bcd701f9813743f018ed91da138af182b62ff7e"
+      }
+    },
+    {
+      "city": "Warszawa",
+      "year": 2025,
+      "id": "S2C_T34UDC_20250702T094053_L2A",
+      "date": "2025-07-02",
+      "cloud": 0.001978,
+      "collection": "sentinel-2-c1-l2a",
+      "full": true,
+      "priority": true,
+      "hashes": {
+        "scl": "c79fc0b996c20a72719620df0473f523b613141b9ed21ef496bed3e33295e2a4",
+        "blue": "a424670643df1eb6dd82a4d28f65b5b5b35a25828de87015fc12d95e3cf4021d",
+        "green": "2e127cea76c549fe1e7871231a6397023414172f9dc1a3a7bf790a5edf1f2352",
+        "red": "1fffa435ed199c66e967fde261d4fa6fdeb1145c5c3056eaca69da500b88ff17",
+        "nir": "04469cab058e9b4476acb27ebe1cdd9eeaf1956190763b81bb9736de0b018802",
+        "swir16": "6277be359d3573a5982b02bdedc549d18f97a77e1b541ed3778c264591a75d92",
+        "swir22": "5c5d2a97cee795b8758ab26d6840a0a54b25973236f3dd4ab4e2d62eb37f9ef3"
+      }
+    },
+    {
+      "city": "Kraków",
+      "year": 2020,
+      "id": "S2A_T34UDA_20200628T094036_L2A",
+      "date": "2020-06-28",
+      "cloud": 22.033437,
+      "collection": "sentinel-2-c1-l2a",
+      "full": true,
+      "priority": true,
+      "hashes": {
+        "scl": "77939accf5d6bc9b590454df85f3b9ed9216acb661f34f5bed3d6994b35a84c3",
+        "blue": "fc50680477c853352751909b4b365274c551a7230c0dbb22a80cf39ec1552190",
+        "green": "88820839cdf2e360d2a1e46fc3ab53d4997cfd29035ad5400be734704f3ccfdf",
+        "red": "c9822cd494db1832c1b7c82b940160023cd1bf5bc586785a84e3c915da42e642",
+        "nir": "28b174898c169067c536f3f3de24d1eaf08974cc53613721d98a132a47fafc03",
+        "swir16": "21986f0856fa6fae5826928cbe857a38b343409c76efd3d3d9754fe6c6f510e8",
+        "swir22": "4cdf779b7b1d0cb13daa7bb4152b1b1fe22adb0159bf3105cccfa8d704678128"
+      }
+    },
+    {
+      "city": "Kraków",
+      "year": 2021,
+      "id": "S2B_T34UDA_20210708T094032_L2A",
+      "date": "2021-07-08",
+      "cloud": 4.116197,
+      "collection": "sentinel-2-c1-l2a",
+      "full": true,
+      "priority": true,
+      "hashes": {
+        "scl": "8385b4fb0b2fc7e251b37dbbf56ab52ba447f127881f69271875b05b08395e56",
+        "blue": "7586af1ee25c0306959b29a74275791fbe75f8f4175e4c73864adf8416a54278",
+        "green": "daf1e8194a5f5e8414b3c25c0cbd6a213f6b0a98e12e2236dca733dfb31e86af",
+        "red": "0e822385ef98001e20c7e0b8ec9801be5126ed02133b12c7bab56c31b863e551",
+        "nir": "0626b0ad317c4bc4c941c1b0b80e69e544e0d0349285d456287d196281ac4f25",
+        "swir16": "d1d761ceae232c9ea42e121b3dfb49631beb76a778554bd90dfe41b0f2a676ce",
+        "swir22": "f2d11194a140746dd7498ff14bd22037acba7c20178dbea353a1330f7729ec46"
+      }
+    },
+    {
+      "city": "Kraków",
+      "year": 2022,
+      "id": "S2B_34UDA_20220616_0_L2A",
+      "date": "2022-06-16",
+      "cloud": 34.759456,
+      "collection": "sentinel-2-l2a",
+      "full": true,
+      "priority": true,
+      "hashes": {
+        "scl": "3a0c046fab7f63494777a7ef7ed0c4541b18ba4fdf7ca3db0e0932000bbf38b0",
+        "blue": "6e3e542465112e703fd6d0031d878177cab57c4cdbf6f6c8d61739dea4743aa6",
+        "green": "b090c2599af00a02def9b7c8fb315d7585b53a1e4fe82da08ce72889a0b0a0dc",
+        "red": "eed6722a6b2156e1a06a1925cafd5b1c651f243b07a38f57d2d53aa1cb810b4d",
+        "nir": "880ed46edd36dfa520f35e4180e84989c0767576eadc3ac9ee54577a90d64a98",
+        "swir16": "419569f630582a12c0a0940ba39d2955e0ceff3213450c0357afd48ab8e7c4bf",
+        "swir22": "6f8558009fb9fe37e576f87025fefc0e7a65bc1761aa39144fddbf1cc5950698"
+      }
+    },
+    {
+      "city": "Kraków",
+      "year": 2023,
+      "id": "S2B_T34UDA_20230708T093841_L2A",
+      "date": "2023-07-08",
+      "cloud": 0.01207,
+      "collection": "sentinel-2-c1-l2a",
+      "full": true,
+      "priority": true,
+      "hashes": {
+        "scl": "aa87e4269247e8abcda98368a2b343a5ae895130d958d1fc77937f585e9cf289",
+        "blue": "bca803a9cef88af3910e2d6d7ce32ccf1b9d27835ee04604641f517e332ed596",
+        "green": "d8795714f5af8f9c56cb0d919eaf879f9594900be974b8faa16d8bdda2e497b0",
+        "red": "07adae226721b982c69c952042a33b336a373c69111ec28c77728ff2c438fb9a",
+        "nir": "de6e6c3f9d6e0f32a9bd2f7debc8d15b3f964207b36fdb548fc8dde3b2a853c9",
+        "swir16": "88ad02b68fee5779375f1da86e68b1c686124bd7a25638cee6c8169ef1e27a29",
+        "swir22": "ea83bb5c992d2cee0b6d3b4854c94e85814503d06a22e8e2d1383956fcb60317"
+      }
+    },
+    {
+      "city": "Kraków",
+      "year": 2024,
+      "id": "S2A_T34UDA_20240617T094036_L2A",
+      "date": "2024-06-17",
+      "cloud": 3.752993,
+      "collection": "sentinel-2-c1-l2a",
+      "full": true,
+      "priority": true,
+      "hashes": {
+        "scl": "ddb7a0c36037ec0686d40b4988a0f469ebb468d579f440ce473f43136c807607",
+        "blue": "559ee1fdcfb34be1e7c3e3bf9acefdfc44ae0143238da2e2cb2f44f4373be940",
+        "green": "f34bb7b926eba53ce183344660702a8d4e0604eb9d44a0c82f011d70bbbc8d59",
+        "red": "61d2baa6f2e65f65e6196e55ec8edab9702b21bfd54fef758c80c81befb8eb19",
+        "nir": "b672c14e6b8ee3d069ec4051d0bdcd34fe662378be4fe850e33383e0325c78a4",
+        "swir16": "7994fe83756f9916a3e98bad0c9349dce10b4d664c10fc94bd1aad7b1a156469",
+        "swir22": "129c15db77021886b3261611f1149d05f1d8190bc7ed550d046c702ef843a5e7"
+      }
+    },
+    {
+      "city": "Kraków",
+      "year": 2025,
+      "id": "S2C_T34UDA_20250612T094050_L2A",
+      "date": "2025-06-12",
+      "cloud": 7.537659,
+      "collection": "sentinel-2-c1-l2a",
+      "full": true,
+      "priority": true,
+      "hashes": {
+        "scl": "ce558a47bd728e55054d5d0fa204bcd0c92925cd42dbc1df1a6871ed3fb48d58",
+        "blue": "c5dab83bac1fd419012414ac2f46bf2814c8d0c3b0dfce2be7308794405066e1",
+        "green": "c2831741a0ab1f53ec3291367bba8752b1da5981cf6b37021f5458c1e8f7af3f",
+        "red": "bb23382f2135e2640d3ecdba77366d046b599d7ea7c2c5ed4ef6fd8214482f33",
+        "nir": "99dc25b8ab0271fe044bea38447fe4cefee02335ef9bec8ce6a9c179b7a1ce61",
+        "swir16": "ccd04d275ddcdf175544f8c7071e16d8107c5b1e425e2ee9e4a97a5c3939fcad",
+        "swir22": "a8c4ab4fd1fba66371cde457f92ec5efffe45139160ceb533bd32a35d78d728c"
+      }
+    },
+    {
+      "city": "Wrocław",
+      "year": 2020,
+      "id": "S2A_T33UXS_20200701T095501_L2A",
+      "date": "2020-07-01",
+      "cloud": 0.231305,
+      "collection": "sentinel-2-c1-l2a",
+      "full": true,
+      "priority": true,
+      "hashes": {
+        "scl": "db9b502aae11f83e07fbe1bb657662f7f2189fa636f34b053ecfa1c861f0c7f6",
+        "blue": "3e0d67b5dbe22674233158ebbbb5b322d1cb5bee74031243edd08093378d4edf",
+        "green": "fa23726dc24e276f6820c2cdca92c6da0abe8d177ff9045be817357de9cdcc41",
+        "red": "1015330ce259f2e61d11db4b6c0f692269f80bab577f5f73b69f2645583b3ee9",
+        "nir": "24718e0015456f9f1bc971635beaa2738a7beebd4b99879537f7c4720716381c",
+        "swir16": "4df23cde6fa7627b134f5e552aa94b941e9eb8d7e8f81cf23b0234145bb7cd05",
+        "swir22": "44485da1a425c5140c1ac9662816085db0aecb0aa9510173cb4df95d4c0b74f2"
+      }
+    },
+    {
+      "city": "Wrocław",
+      "year": 2021,
+      "id": "S2A_T33UXS_20210609T100407_L2A",
+      "date": "2021-06-09",
+      "cloud": 2.316256,
+      "collection": "sentinel-2-c1-l2a",
+      "full": true,
+      "priority": true,
+      "hashes": {
+        "scl": "9549c00919425054c6180bc50176e1973c2e0664b876b1070ca25fe77af0ff46",
+        "blue": "eac52ef3003962c7ff3deaeed620ab5a0ec67560e0e3bc4a2f7bc1478d922318",
+        "green": "6fa72b40cc416531d0e4bde4550e0dd56280026b122883a23a20e736d8ac2c79",
+        "red": "e14d42171f4a54fce0954447f6113939d67de89c5a0bf6bea054efbae81c52ea",
+        "nir": "e3ff991b280447b944f58022b4725398578d8d806827df5867f5a61b5cf580b7",
+        "swir16": "ee2cd68bdce00449758e6a8eaeb9cfd38693e64df9e2b41c99c93697471a9cbf",
+        "swir22": "4ea283c72fabde81e0617051957bde7d0347ab4d2bdc2c9e9d6a47e50f1342ec"
+      }
+    },
+    {
+      "city": "Wrocław",
+      "year": 2022,
+      "id": "S2B_33UXS_20220626_0_L2A",
+      "date": "2022-06-26",
+      "cloud": 0.206153,
+      "collection": "sentinel-2-l2a",
+      "full": true,
+      "priority": true,
+      "hashes": {
+        "scl": "1895b2098b2d815700708127aba1ccdf82b6c913f75f0cf1a7bda977ec284f83",
+        "blue": "9c269880856c85934e3f8cc78fdaaf6f7e929736565167f2b67a091234c5cb6e",
+        "green": "8482e6ee720c36b8bba7047ad27a8efba43167a45859c8d4868acccb3517f67c",
+        "red": "ce39c3dc895da85f18d0078c42a865edae4870c6f147146810cc11178935d3e9",
+        "nir": "dd317b4b4fe7277a9031873810723d8bb0a96fcc0ba3146b5eadd9f55275977b",
+        "swir16": "5ff4b48393f4d23523eacd8d1d47869a67b922224be8ebe380d11ccc49e6a8d5",
+        "swir22": "303fe2ff735d5e446f7cfa2fa377725bdfe796838d92342a1a4010e4928b378e"
+      }
+    },
+    {
+      "city": "Wrocław",
+      "year": 2023,
+      "id": "S2A_T33UXS_20230709T100031_L2A",
+      "date": "2023-07-09",
+      "cloud": 3.752363,
+      "collection": "sentinel-2-c1-l2a",
+      "full": true,
+      "priority": true,
+      "hashes": {
+        "scl": "21d6998f50ce37422d8ceb83930c4527489d6cdf44a71aface8e11b480bf54fc",
+        "blue": "6404f1f0c720fa82df1b44578f666c83034ee2bfe03655acc34bba2b23684087",
+        "green": "5ed5b4af3c5013bd90a2f7851aca31d43e8cba0b9b4e7447240cab4a7f264aa4",
+        "red": "84898b06af099b653bbd35a76a5e66dac96faac6c69513daa4b4df9d814501d0",
+        "nir": "f0d308176f185ea989478593448f78d1b0d9d8bc8da8c7e6f8d4009e49b3c4bb",
+        "swir16": "362d22eabc902ba9d606cce176db9a4db49f3af7ebeea3bc4a0b5da107a913b2",
+        "swir22": "6a54f7a1841bc264a76c5287fdb6ddb6c382c54388f1fa0db8dc44e612086990"
+      }
+    },
+    {
+      "city": "Wrocław",
+      "year": 2024,
+      "id": "S2B_T33UXS_20240715T094801_L2A",
+      "date": "2024-07-15",
+      "cloud": 3.617083,
+      "collection": "sentinel-2-c1-l2a",
+      "full": true,
+      "priority": true,
+      "hashes": {
+        "scl": "4ed00e58c289ca603e0be65e1dd84903d548230a867e1e6c57732173ab51048c",
+        "blue": "bb484360811c53c916defc6d006d99269d8b7547aaaec65832aa9459123ff797",
+        "green": "9416188ea040b384ffbc031ff26a8581833f643f92b9e14f77c68fb317175dcf",
+        "red": "e9723d27a3a57db21d04fb3e65cea728c353c5f7328f7c06e06ed8561a7bf581",
+        "nir": "2ed4db95e480cdd5f07db35bb4294b411c3798d3c1fef2fcf43fbdc53083fdd4",
+        "swir16": "5ff02fa7519dc23fe092fcda8ee0e4d5464789cdab67f69b13400805e78667b3",
+        "swir22": "7cb568a8b16ef34ecb8a8eabc02cae401434be8f832f38a5e60f7372dc50229e"
+      }
+    },
+    {
+      "city": "Wrocław",
+      "year": 2025,
+      "id": "S2B_T33UXS_20250630T095030_L2A",
+      "date": "2025-06-30",
+      "cloud": 0.010472,
+      "collection": "sentinel-2-c1-l2a",
+      "full": true,
+      "priority": true,
+      "hashes": {
+        "scl": "85e7c0554754c1c7329e0421965e2d3ec9c785fd9868fab8c586ba244c565b4f",
+        "blue": "94f0716e0411ac78ab2610c73d96420b9cae9108a029d7cfd2f8b13a5296aa80",
+        "green": "6276c422db70bdba7ed5bfd40ea7bca9872167e4eeae69db96d20bdddcfafd6d",
+        "red": "2c759a283bc3459ebf66e740454d372be8c21392363aa76c80245ad790decdd4",
+        "nir": "5de3ba7a4aa29fbeb9d2c3c4e2cba24292381bd17725dea3663274477ade7a99",
+        "swir16": "05a969b78306fae72ea663b32e18831ab45a055fbe5b432cae92a8448865c474",
+        "swir22": "2971e6135443149d4d47b10e45c9fcf5226799e204b61bb1ddfef899f409bce6"
+      }
+    },
+    {
+      "city": "Łódź",
+      "year": 2020,
+      "id": "S2A_T34UCC_20200701T095501_L2A",
+      "date": "2020-07-01",
+      "cloud": 1.280636,
+      "collection": "sentinel-2-c1-l2a",
+      "full": true,
+      "priority": true,
+      "hashes": {
+        "scl": "ecf85a7be32cdccf7e5b58de627741752babb48c9b67f397038beb117f8253ab",
+        "blue": "900ddef9b8f0be4eb62a4e0989bb0eeaceb13ae5fe40652cb726554767a757fe",
+        "green": "890c38f82282080bad9ade85ae06d8aa024f7009f333ae04534af5284f2eb300",
+        "red": "0642c79d8feb16493280e66942199bdf79352da7af00670b13f7c0d5b94ed790",
+        "nir": "303fcec8c144eda854ed76e55982eb9660d40d15f6a8d1170d0fc593c70542b2",
+        "swir16": "b00f4c498d2f60b4f7eb0bc8fcb736c7699673140120cc837d4f955c523cfe7c",
+        "swir22": "3c1c6765665fc3e18d20523a81fa9d26448c2cd11e174bc7b1f11098785b24e2"
+      }
+    },
+    {
+      "city": "Łódź",
+      "year": 2021,
+      "id": "S2B_T34UCC_20210621T095030_L2A",
+      "date": "2021-06-21",
+      "cloud": 2.752778,
+      "collection": "sentinel-2-c1-l2a",
+      "full": true,
+      "priority": true,
+      "hashes": {
+        "scl": "529632a8c7e5d594d06e7a2be6968a58bc070641f1055ba0a359a5c307622021",
+        "blue": "d7dc66cff7d2de1d49cbb718719dcd9d2b32c4b5094dc26fb704ec2b65fd767a",
+        "green": "7c87717005391e4096421fa09662c7008cdf9fe96ed647e93dfc5acc892628ae",
+        "red": "7d5f0f241e8be90bbea8af4ec4d2ba8afcad550a3dd37ee47751068992d89b4d",
+        "nir": "ea8d6f3a43898f409abe2ee80eb5966b7ba59cab33713eacf48da709f59c65ed",
+        "swir16": "13448ef6b1792382c6f3223bd75d2b2f1eee1e82be844e04c0a0434509287242",
+        "swir22": "099f751c8759f223ca2de48a368ac2c4e063903324c717a7ac2a138b83abd0f6"
+      }
+    },
+    {
+      "city": "Łódź",
+      "year": 2022,
+      "id": "S2A_34UCC_20220701_0_L2A",
+      "date": "2022-07-01",
+      "cloud": 3.152843,
+      "collection": "sentinel-2-l2a",
+      "full": true,
+      "priority": true,
+      "hashes": {
+        "scl": "a7c61948555a1b920fe143845f7acdf89a42d76e6510fac7349117a9b47ee1e8",
+        "blue": "2091381b0c1163186eb77274d9c2bb1eaff2f37d92a0649cd9a03a516fe9a4ec",
+        "green": "04fabd5f399bfe5bc943e2fde8ad162036b6744ed15d9200c895da8bad4953a0",
+        "red": "2c118e68d0021c6857e390204a8ecd81633fd4702a5e4f4b5872ffe852c3b999",
+        "nir": "a4a92cb3d09d572ff6227ff31f1d84f7994ac059acaaf1873f4209a99c7036e3",
+        "swir16": "136547b0641bd5be3405174cac3347436ccc3795308a013e65375c7c2e745152",
+        "swir22": "fae930df02df3bd7a25a7d982ba13b4932abf1c3a1224ef31a46afadbb9a0755"
+      }
+    },
+    {
+      "city": "Łódź",
+      "year": 2023,
+      "id": "S2B_T34UCC_20230611T094803_L2A",
+      "date": "2023-06-11",
+      "cloud": 1.540244,
+      "collection": "sentinel-2-c1-l2a",
+      "full": true,
+      "priority": true,
+      "hashes": {
+        "scl": "0d66a79563b4fa1f78b6c10cb0b81626775f9a0624d4d1cc0108402ad04c6641",
+        "blue": "f3068f1c3864e686712293b46e33cddf5f27131a1f0f9c913b9cc9fdfa06d245",
+        "green": "21bf9b901e08cb2fd06d0aeac0f0eacd3af0bf35e706311d4bffb20e32f6b48c",
+        "red": "42940cfe2d418d0f8f907b1695a570ca90e38c1bca0a3e6f22988fa343e796f8",
+        "nir": "f6d8a4089fbe984ff94f742c2d111d26f201c649633fd4f1579135ff6550a47e",
+        "swir16": "05032ece7c17b0af793c6a8949257cede3a59fdd08960efcd415c93d44bfeca3",
+        "swir22": "5fe316c7d724d01da0954332d41ac826321e07c40c2fbfbbf9a26ef47669acbc"
+      }
+    },
+    {
+      "city": "Łódź",
+      "year": 2024,
+      "id": "S2A_T34UCC_20240710T095042_L2A",
+      "date": "2024-07-10",
+      "cloud": 6.189512,
+      "collection": "sentinel-2-c1-l2a",
+      "full": true,
+      "priority": true,
+      "hashes": {
+        "scl": "ef15515829abbe7dc3c691bc8b398f801fe14c216fdb0b16f9cd0c45cd2e2f99",
+        "blue": "8dfd5658a46e07f4e50684073b88feac9084979466ce290c2fe962de2ab1aa7a",
+        "green": "879802d94d3249f15a6c9bef2c8883b5c67cab8e861ab06959ffc88dcdf8ab48",
+        "red": "905c48ebda5b303c89aa41cdec64f1ed7e478208b61a99da4d1e4c69886b1584",
+        "nir": "e5676cd1464dc9a98328d79c4e58ea5654de83e27a14cc8dff4f58b1e8038266",
+        "swir16": "dd3df061bf92c4fdcc2a0df84c66dff3c2fae40497e82455f5f2e9b0f84aae80",
+        "swir22": "8846fdde10d5a321ac948bdb418792dd74f8631ff3401032dbd801c53b2153f5"
+      }
+    },
+    {
+      "city": "Łódź",
+      "year": 2025,
+      "id": "S2C_T34UCC_20250615T095047_L2A",
+      "date": "2025-06-15",
+      "cloud": 0.000836,
+      "collection": "sentinel-2-c1-l2a",
+      "full": true,
+      "priority": true,
+      "hashes": {
+        "scl": "39d7525ef86829fd6f3cabe1c6b7dd3b5a36fed629f66db3340856cc7ef3a414",
+        "blue": "da54db8378dbd9d79f25b1dd02499ef92cec368d95ee1f15374bd81fc2122569",
+        "green": "3fff07a4a3547b150c9a9392cfa38d6968bd2c9df5b9c6dcc03b7376634510a9",
+        "red": "77331400a27d4d173c12152931d212939902e8e2450500a099191013df42b90c",
+        "nir": "4915f080ed08bf5f8c93c19f3ae7214a76a641915bc637ee82ff1b18e7d10791",
+        "swir16": "ee1c1506a6cb5107d13d7ce15f6f0f96d74741a41dc313fcddd841c5c2f5378f",
+        "swir22": "f252bc0ec1e9c2e30607a80184b5ff3f42150457b827a358a640e66e02b6d748"
+      }
+    },
+    {
+      "city": "Poznań",
+      "year": 2020,
+      "id": "S2A_T33UXU_20200724T100347_L2A",
+      "date": "2020-07-24",
+      "cloud": 18.332244,
+      "collection": "sentinel-2-c1-l2a",
+      "full": true,
+      "priority": true,
+      "hashes": {
+        "scl": "20ecd9964494ba58b5c1711ac1b4c55b1afe41657bd9ce9ae784ec5bc35f96cc",
+        "blue": "fe6cb46d259d66f9d8f91ebc3dffa2d4df9beebbc889185503dce49b8cb51013",
+        "green": "3491156a6987bff1c2a451ca69aab1dc5e7aa1a2424ecd1513d9480a885398b1",
+        "red": "02026d9ba57f72a98076a9a3d239e0eab9ffb7aafe45b5a5b72c975186c4d4da",
+        "nir": "c9a8c1b4e768ab59f9ec21d566cb1a668d392e21e511c81895643f9e947bfabc",
+        "swir16": "12e37c90152c607e1d3c9878f3d7e2203689f9c12effe247dcda6ecfa23901a8",
+        "swir22": "1c267a91afdd6251d38579afe031bc0ddace1893b2664959319062d1e53c471c"
+      }
+    },
+    {
+      "city": "Poznań",
+      "year": 2021,
+      "id": "S2A_T33UXU_20210609T100407_L2A",
+      "date": "2021-06-09",
+      "cloud": 7.903083,
+      "collection": "sentinel-2-c1-l2a",
+      "full": true,
+      "priority": true,
+      "hashes": {
+        "scl": "b2de3d564fad6903b35e04f184868b50afea4b481324dfefae0f34471fcf253a",
+        "blue": "7960c51dac70259dbc8285db594adf2deced1cff8d07137c244508b384d6042e",
+        "green": "5306ef49e7310485b5053a83708b210713e22a730599be4fc5ed080838ec8801",
+        "red": "4d834b02c6e07724cd99086fbe1cc753f8b139a92a55660650b26d35a49df70c",
+        "nir": "e559059bca8984492a5b1866eb48da8c96a02c38c975ff6be770ef0c26d1edd0",
+        "swir16": "739c5feeeed0511305daf9b950e3a43c68a249cad53c728a7a0170c549a36b36",
+        "swir22": "63df6b1b25ab89ad9e1d693e9bd9406d78709fc8c165f828a24c7aee10179da3"
+      }
+    },
+    {
+      "city": "Poznań",
+      "year": 2022,
+      "id": "S2A_33UXU_20220624_0_L2A",
+      "date": "2022-06-24",
+      "cloud": 0.002495,
+      "collection": "sentinel-2-l2a",
+      "full": true,
+      "priority": true,
+      "hashes": {
+        "scl": "7e1871a0ffca6de91fc07e504f091935cd0866c57dd76d7a1e025709d1d86829",
+        "blue": "dc2cf0e4d4001fee15f191ba31384456d9002edc9cb15674b348b9887ac518ff",
+        "green": "9aaf391af70cf0bf260d00a894e7323f47e2ffd25d6296cfe0e6a8c6a49c6357",
+        "red": "590e20f186a7efcec1de8b33cc8c90bd563fa9958947f7c80552099d82888d09",
+        "nir": "ac9a16fdbfefc0a6d012c65442964bb7343dd89f2cdfe557aaeb7047fef518da",
+        "swir16": "254af65ad2a2043446b76bd1348baa0cebc0b2482ea959f87ae1af721a2682f5",
+        "swir22": "2e88fe888348dd3000f54bf062d6751d2b52a00ce8b7ba6a6484721d57369716"
+      }
+    },
+    {
+      "city": "Poznań",
+      "year": 2023,
+      "id": "S2A_T33UXU_20230709T100031_L2A",
+      "date": "2023-07-09",
+      "cloud": 9.195597,
+      "collection": "sentinel-2-c1-l2a",
+      "full": true,
+      "priority": true,
+      "hashes": {
+        "scl": "5116ff75667fe4d01c64d0028b56b571c379263a4f28be7dc87099dcc5ecd187",
+        "blue": "5abc3a702a6b914e9b7e4e1ca291f321f5b43383f60c1a2a295854d43c9f6bf7",
+        "green": "181bb5e5d8b0dc8359dab6625fe60e3aeedba56c76273e0ac9e5dad13aff7f45",
+        "red": "4bfb3d85ade16996a9dff571e8351332b71af55b4a206fbe23665134ac7cdc0f",
+        "nir": "744c90b030a7e1e559d3e7e35e566ffbda9c68f7ecdfc88e8068c495e27295cf",
+        "swir16": "72a5ed6976f0169e5fc79c64da7be3dab259053a5617c4687b542efdd0c4cba5",
+        "swir22": "e366a80f4115e10d6308f2430cd7241c21b76e3279bbe89bfcc7ab608eae4fb0"
+      }
+    },
+    {
+      "city": "Poznań",
+      "year": 2024,
+      "id": "S2A_T33UXU_20240623T100030_L2A",
+      "date": "2024-06-23",
+      "cloud": 45.739287,
+      "collection": "sentinel-2-c1-l2a",
+      "full": true,
+      "priority": true,
+      "hashes": {
+        "scl": "343ac2121db82688413e5f9e4ca57f2d2eb96e2b2ec73402c7fe10c95f02acd3",
+        "blue": "17fe93c5e6e15cb9ea494d929698d5b5972edca9c0d918f43ecc8c760b4301cb",
+        "green": "08172f88c236068e037effe417a4f3114f82c4b87d4bb50c70ec31e665089f28",
+        "red": "868aa889f5b10eb3388d430a6395f17cc02e83f8b3a531daac1c3c1e5de21089",
+        "nir": "981ca5b20570344c9d083c868343f176ec4146cae242ae2461bbae0d20c0fce2",
+        "swir16": "4c780fb7058c2de801685de5c602166f94a1577acd29bb0f3550a9cc1fd3a3d6",
+        "swir22": "e94e40b4282986ade3fe1309af698f9b142c70218a6230cd0ac83b5629946968"
+      }
+    },
+    {
+      "city": "Poznań",
+      "year": 2025,
+      "id": "S2B_T33UXU_20250613T100251_L2A",
+      "date": "2025-06-13",
+      "cloud": 22.922327,
+      "collection": "sentinel-2-c1-l2a",
+      "full": true,
+      "priority": true,
+      "hashes": {
+        "scl": "9d66730196e695790b03a06d39ad1ba996846f4aafa49c959ba32680a71aae9c",
+        "blue": "42eb594426558ae50d18734aafa0fafe56f9430b77a7103c5524e2f069a15e35",
+        "green": "a6b0120ecb7511c2603d862dce8de41ee03a98663c9ed2b31d204ba2bbf588f5",
+        "red": "afbe544ddcc9c8d99fcc6bbfeee9c67ec039767949f8b6bb1ed6783d11b9e578",
+        "nir": "397673929aa5aaa03ad9b7c2065a48958828a8ba85bbf5e520bc8f4e74efd775",
+        "swir16": "0402627fff6fc5d708119be6f75991b53ee5b939ec0d4ad2d9016e7b305a97c0",
+        "swir22": "d4fa90d2c2bca57e4812164d63d08cd11e9f141a8c5a5fe62e0ae1ccb5045805"
+      }
+    },
+    {
+      "city": "Gdańsk",
+      "year": 2020,
+      "id": "S2A_T34UCF_20200614T100243_L2A",
+      "date": "2020-06-14",
+      "cloud": 3.889688,
+      "collection": "sentinel-2-c1-l2a",
+      "full": true,
+      "priority": true,
+      "hashes": {
+        "scl": "5a2692e0ff6b07feda7fecee97496e4fdecc3d356ce54ece0af0de609a78effa",
+        "blue": "128916a0282f278afae0fb24cb4fde3d49b91c289410abb795a39c0127c2f85d",
+        "green": "f40e362aa5ef3dd4166286fd0ecbc5089085c4f29dcca521f372d1eed14d2499",
+        "red": "e5b9baf6f2ab84a17f92bf1d72348422fbd9ddd5c38cfd640d964acbf4f4b786",
+        "nir": "02dadddcdd9cc53fee95fb5df8cf885a1a200f18f0d38b0f275c8a1a2c91150b",
+        "swir16": "7b0fd6c71459eef94c63dc8ca9c37d96959ea19dfbacfe7f5006390187bc0b92",
+        "swir22": "8d4abbf6416ac4e2eab32bc9a303d305124153c1141d42f526b4201931b92794"
+      }
+    },
+    {
+      "city": "Gdańsk",
+      "year": 2021,
+      "id": "S2B_T34UCF_20210714T100028_L2A",
+      "date": "2021-07-14",
+      "cloud": 0.007001,
+      "collection": "sentinel-2-c1-l2a",
+      "full": true,
+      "priority": true,
+      "hashes": {
+        "scl": "a7a127eec747ba47caa266afa233304c5a4230ea9723b20dbff1e09564a46cc5",
+        "blue": "c5f982b1c707e01219324b956b5597e620cf480c8ce987f82560dcd532329ba8",
+        "green": "7430a68a9f0c09cb65a8345766f941f11aa85b74921a5f56ba7f6fa72fea4d6c",
+        "red": "dde35217ab883e6b311d3fd3ef3bfbf1a270fec51f7941af8e89f064048e8089",
+        "nir": "6e414ed8381f7b6d6ecbd2f30d0e1d6b601931985bb53500852b225eae979710",
+        "swir16": "a7ec71b0e421665493ec2cf5c85b508ec9f0949f0cad6a68494d6240532f2472",
+        "swir22": "6c9bf87b1a9f5f2a2d8230d47c832f4bb1a1e5df9378f2c4fceff87954aee4e9"
+      }
+    },
+    {
+      "city": "Gdańsk",
+      "year": 2022,
+      "id": "S2B_34UCF_20220619_0_L2A",
+      "date": "2022-06-19",
+      "cloud": 44.639167,
+      "collection": "sentinel-2-l2a",
+      "full": true,
+      "priority": true,
+      "hashes": {
+        "scl": "8f80464b51234f667d42cdf8a5840178aad9fb83f101ebfa08111788f8d5b4ed",
+        "blue": "56568cabb3a2ac7932ba023e534dd2b343597bd5e0adae0511031fe6135754e9",
+        "green": "daa6fed5baa47dabd82f7fba127a384e84bf001e610557147a08197b31893ed0",
+        "red": "670383f3f4c265a29f7734bbfc3e72d6551db8a49b6b739aa493a2271d652730",
+        "nir": "1ebaa6163b1486c55d97ac3effaacc28e1ef1ffb4308e16905377c08a36181ed",
+        "swir16": "70627d686b21cf3d89ea9ef7658e292b137ae89f2e3b93271725d342b637fed4",
+        "swir22": "cfb9b9f0250d22f4cf5ef75286776f117ddeb69f6ec140725bd9f42804fcac43"
+      }
+    },
+    {
+      "city": "Gdańsk",
+      "year": 2023,
+      "id": "S2B_T34UCF_20230611T094803_L2A",
+      "date": "2023-06-11",
+      "cloud": 0.598094,
+      "collection": "sentinel-2-c1-l2a",
+      "full": true,
+      "priority": true,
+      "hashes": {
+        "scl": "c9c2cf21388609c9405ca4d9f5986a268c555a205bc7115bdadd7e0224555ef9",
+        "blue": "a7f8efdb64704b1d0df28c377b70c897809b22d158872d3a5484ef51aa86d507",
+        "green": "ed1eb254e05508ef45e0f30c37b0b6747807166d5a2f31c8625888b691b194e2",
+        "red": "fb6e5d51719003532ef980312b53da7e4bf824a5a4fc57f95e19d6af2923001e",
+        "nir": "84da0ebf3d4196bb5f269a48320cabfedb85d0f6e8fbeeaa3b617290e38be29b",
+        "swir16": "2fe5a83aa8ccad5c54ebf1d4b3609d2f19f6069ae02483aba3dad87a5a7d51e4",
+        "swir22": "d537a6389c5d3c6b66e9419e2052236253368f149789742b5c308804f89e5d2d"
+      }
+    },
+    {
+      "city": "Gdańsk",
+      "year": 2024,
+      "id": "S2A_T34UCF_20240630T095031_L2A",
+      "date": "2024-06-30",
+      "cloud": 52.52561,
+      "collection": "sentinel-2-c1-l2a",
+      "full": true,
+      "priority": true,
+      "hashes": {
+        "scl": "9680040e6e261c237e8e7fc146ac0b13cf6237ece03dd170ac55a988b7f79f68",
+        "blue": "7cb7bc180e936c245fdb80a64aade2f7589bd61a97645964f61454743186d110",
+        "green": "e2137c5ed95306c25df2bdf7ca4acdabc47cdf7c7fe7e972906adb4c34560f18",
+        "red": "144d80caa015a2e8f63b9343917535e3027eacd66f9595277cd6c1712f780ece",
+        "nir": "18cb110b281e992baff3fbc3af0cd579f529d9f86ee0ccaef5cfd9259bc22f3a",
+        "swir16": "482dbea0d02a63f2610a7b9c317c3b4c8fac120a4617603f13bfc9879599e7cc",
+        "swir22": "b32801717e0a434996fa165a8bf25c9f7fd647bb812e9c0b1953a74527edbd0c"
+      }
+    },
+    {
+      "city": "Gdańsk",
+      "year": 2025,
+      "id": "S2B_T34UCF_20250613T100251_L2A",
+      "date": "2025-06-13",
+      "cloud": 17.718983,
+      "collection": "sentinel-2-c1-l2a",
+      "full": true,
+      "priority": true,
+      "hashes": {
+        "scl": "d0a6a94318537c256bb7f8cac0f1fe104db3114a3845af00d5637d42bde3d9a6",
+        "blue": "7a95630ae58fbf82de23cb47d82bf785b1f1887acafafdf4337c8b6982d425f0",
+        "green": "ef2af2434cbfdd6bc26768b84e2b8c4927bbee871e76f9adc1150c221d3213be",
+        "red": "4ace7570ec68725fd5001fe16d4c9e246469bab66c1545eed5b28e9ccb3e6a58",
+        "nir": "becf3934fbf464bdcbc67b8278fb9366e5e264ef16c579908d582ee29573fe8e",
+        "swir16": "aa1014300eadbeb86c4f7cc52fdb67049a1d003507b0b7b7127de25f20c3de0e",
+        "swir22": "20812593a9cbf2e641c08902366b20fd32fa3d4eef1928b0004e1604457c887f"
+      }
+    },
+    {
+      "city": "Szczecin",
+      "year": 2020,
+      "id": "S2A_T33UVV_20200617T101113_L2A",
+      "date": "2020-06-17",
+      "cloud": 6.52541,
+      "collection": "sentinel-2-c1-l2a",
+      "full": true,
+      "priority": true,
+      "hashes": {
+        "scl": "e0675e76636c8452bf27acd44a9acb9c110d9e06861d5bb8262383acad2e5789",
+        "blue": "4e4d0a4541bd1afd6102a342e93e8705d3c430189453a9f6b583abdf5c36d48c",
+        "green": "facbbe050505fe1ab7b2526b491e6879f71d6e5d194d4caf0240e1b73e497fc7",
+        "red": "ea3b93339c4b48b43560665a2858388e081b93dd4fa331d7fca7548f4de25171",
+        "nir": "401e9bbe420fa96b28e4504a7b4a79641eeaabdfe2ec1e30276dab2fd7d14565",
+        "swir16": "ca142d28421a6aec7ba677709e910a51a42a85f6ced78c756e1901be07ffed55",
+        "swir22": "080a2f9697e066a01035228633110175c9a2595894fab2a27123769f7d490b42"
+      }
+    },
+    {
+      "city": "Szczecin",
+      "year": 2021,
+      "id": "S2B_T33UVV_20210617T101301_L2A",
+      "date": "2021-06-17",
+      "cloud": 0.003835,
+      "collection": "sentinel-2-c1-l2a",
+      "full": true,
+      "priority": true,
+      "hashes": {
+        "scl": "46045408f97bde36a75e134342ddc8a2d3d3121762b4bd8102e991d53e49a7c7",
+        "blue": "4fed42f91dfe7572967992a486c0be024449fa85005fabf5101de588d1d08ca3",
+        "green": "10b211387e20b13d090ee59638cd823e3642c10a34ce4d1327d25eec3acb27db",
+        "red": "469283ab04d379cf28344ffc92d8f62f5d65786bee6fb3548d3c00227b93fc08",
+        "nir": "326067f5d09186fc7df56446c2f4ad8152cad8dd41b68d46bff07a5ee88bba4e",
+        "swir16": "92d652512a09d25f1839faf7cdaf9bcc55761cb67ce080c5256463d6a6b2e130",
+        "swir22": "5d968b211a451159e44bbcc7501a943495f8820d71443c858fc821ecc6c5dbae"
+      }
+    },
+    {
+      "city": "Szczecin",
+      "year": 2022,
+      "id": "S2A_33UVV_20220720_0_L2A",
+      "date": "2022-07-20",
+      "cloud": 3.353476,
+      "collection": "sentinel-2-l2a",
+      "full": true,
+      "priority": true,
+      "hashes": {
+        "scl": "9c84773d2fb17705ad2e77086303fc7b84a9c0ccfcc4227e4b58305638e4a51b",
+        "blue": "e5e82276b17aaaa2a78d8a692cf4cb4960ddb15ae2e185b62d38956862326409",
+        "green": "9aa63ad8f5b2cb1e36a90f477e1071a95ddf0232bce15d74b25431398cf6964b",
+        "red": "a7131a18c3b36f0c6d46b17c6db89ad2d42f651256c27e2fc87786dcfc43902f",
+        "nir": "9af8245e7d8c71a76863ce7bdb9b13795fd01b1061879bf68e9022eae67ffb6e",
+        "swir16": "4d03bb1b03e6db86e3a2d37e01bc7a8153335b9635c9b3a946adf33c409be49b",
+        "swir22": "ad2fcf3b15c6980051ed82726626c45b9c15d0d5d3919a51b9998e848dd80b42"
+      }
+    },
+    {
+      "city": "Szczecin",
+      "year": 2023,
+      "id": "S2A_T33UVV_20230622T100756_L2A",
+      "date": "2023-06-22",
+      "cloud": 31.303132,
+      "collection": "sentinel-2-c1-l2a",
+      "full": true,
+      "priority": true,
+      "hashes": {
+        "scl": "d68bbe29199140a058defabeaf31c90ffb72744e023463ed1d6c1fb44ebb4a5d",
+        "blue": "eb7553274d6054fcb9a84fb860bdbd677691168c39d6c363b1b4db6bb378ccdf",
+        "green": "a7fa73375740c667593add71cee9862fd05dda4487ad83aa096afca25e84e651",
+        "red": "365bc0197a7d8551a0307c5868d6102c07ceedc81d1fc4c8f372c8950f426889",
+        "nir": "993b606bdc70ceb1c6e190b9b55a7b08cfcfa86d392bf509d27b429155331037",
+        "swir16": "b73b759a55bf28a82dcd48e3bf8610d6cc140f07e1e94637e400afa812fc0732",
+        "swir22": "56b6bea071bcc6ba54b37b3ee8abbc0a165279623261e16646da876954ad5a0a"
+      }
+    },
+    {
+      "city": "Szczecin",
+      "year": 2024,
+      "id": "S2A_T33UVV_20240706T101433_L2A",
+      "date": "2024-07-06",
+      "cloud": 51.721209,
+      "collection": "sentinel-2-c1-l2a",
+      "full": true,
+      "priority": true,
+      "hashes": {
+        "scl": "186e9cfabb83ba83190fec4247f6e11737238096b641145051d695303d850c49",
+        "blue": "72039a9c39b2f5edc203dbcccda4a8378439e2b277e963d88cd587fca8c36eaf",
+        "green": "6a72482dba672ae9d351564c9d6e378f60e899a465be48fc4e65c48bb84185a3",
+        "red": "383f121abd286802853dec7bc8dd97091f23dab0e0a444b7a61ff29b4754da82",
+        "nir": "ad0a71a5370aba12647781340ecc78ff6fae0f14dfc1bd9cc0b287aacc20da6f",
+        "swir16": "8acac9c1706f7a33d2d813693c8a8ecd746e955e99284a10f5e2233d6fb4f7ff",
+        "swir22": "82d7d72d7d36ee067e059779a5c1e831ddbe2e2b485d178583f54b16dcb07342"
+      }
+    },
+    {
+      "city": "Szczecin",
+      "year": 2025,
+      "id": "S2C_T33UVV_20250701T101045_L2A",
+      "date": "2025-07-01",
+      "cloud": 0.002863,
+      "collection": "sentinel-2-c1-l2a",
+      "full": true,
+      "priority": true,
+      "hashes": {
+        "scl": "66138affd590f53ebe8241120a70655fa95caa80879d840db7d04c069bb7fab6",
+        "blue": "29d1c5eaec134115e7cec51faf3b5d598758fa0e0565f331bdafc21ede8d3196",
+        "green": "530d317ebfd7664bfb9bcc089b65520f65abe2881b1ea821561d99a223e54693",
+        "red": "61bcbad121c11b6a394c49287104352f5117188e26465d064fa03f690233ec16",
+        "nir": "8d6c895e771a7fcaf1be131bf32fcdc6586355b0259a263f0d83862c7ae8175a",
+        "swir16": "cf60fe77c0a023fb296eed7c8ea2244df3b078125b330884f470755cc491635f",
+        "swir22": "ef348ca5545f7935017ef1a2630e9a7df2271df562ade713d33c6f12ffb3dc3e"
+      }
+    },
+    {
+      "city": "Lublin",
+      "year": 2020,
+      "id": "S2B_T34UFB_20200710T093036_L2A",
+      "date": "2020-07-10",
+      "cloud": 18.757568,
+      "collection": "sentinel-2-c1-l2a",
+      "full": true,
+      "priority": true,
+      "hashes": {
+        "scl": "cee827acf863063db635d823e8c8a8c64d527f17aaff71c54b34adbf072bea1b",
+        "blue": "aac0c82565f1d437abcde81ffb71b0f827907e03e7221f156246b20102135908",
+        "green": "54455a2a36789f3c2d5253ef794140f3376601b2ff557ca181b50320a0a4eed6",
+        "red": "de2647fb0bbdcdf4ffd0fc064c90281c5f34a04412fd65c32f7240d0806b901c",
+        "nir": "2ebb36afc8625690065d17d51961ec63369b5cdeb65efac58fbc18339ffef879",
+        "swir16": "d0eaf76f4793b095dc8fd7b69eda7b46c93399b41e7b18c0e84017d7ff3c3f13",
+        "swir22": "15868060ece07332bb2ce98383dbc56f233b78d02364279a13b63ee81eb3461f"
+      }
+    },
+    {
+      "city": "Lublin",
+      "year": 2021,
+      "id": "S2B_T34UFB_20210715T093036_L2A",
+      "date": "2021-07-15",
+      "cloud": 9.685409,
+      "collection": "sentinel-2-c1-l2a",
+      "full": true,
+      "priority": true,
+      "hashes": {
+        "scl": "088ea5cfa189f262ebb48d41fc0de2b13356f3ced744129a3d84159d2f139be9",
+        "blue": "98cc032acc856f18901958b10060ab5ad23a9ded2f57665af8d3b113ce2d7392",
+        "green": "fadc26f97ee5671e61585f1783e4f4700a2565c9c14a5032ce847a98548b9206",
+        "red": "2b0fd66c1493c61699ef62cc369873c52ad6e6807c372964358f4edbbd18fd8a",
+        "nir": "b57a02dc06ac988a921cc26f52559cbb9e5366432fc2f7ddd41bcf93b8947107",
+        "swir16": "c7cab19a20951a519e5101c9df87cdff64a3bbc3718082049a5b87998a83e449",
+        "swir22": "cdb8ef949e6a5ee760c42c71114f78e2340103c5843e17fd8de867fcd0b4e91a"
+      }
+    },
+    {
+      "city": "Lublin",
+      "year": 2022,
+      "id": "S2B_34UFB_20220620_0_L2A",
+      "date": "2022-06-20",
+      "cloud": 0,
+      "collection": "sentinel-2-l2a",
+      "full": true,
+      "priority": true,
+      "hashes": {
+        "scl": "c8ba85bf33115eda6603ee497e49ff2126e6c6aef1b82dc693a63a4bc9f336f2",
+        "blue": "8aedb845199e2d794a637fefd970fabccd86ea5201cea1bbf65d09bcd2e70fa0",
+        "green": "0473db9016f79d8c4c4d27778ddf52385536653a8e71496e6ef5ebedfbcb705e",
+        "red": "8aba37121ca89e94135a49234c70c766939998ef0d84cb0d51a99ec4ad02ee61",
+        "nir": "789ef47d9aea59fb63bd0b83f37a3ebfacb614824927ccec5e53d703dd22d17b",
+        "swir16": "19551c5c40e3e81dac80f9b79391fb9b6fa432ffef81c1283d3c8b104a340d37",
+        "swir22": "a33f011dde579019d7ef6f1a733731231a067d0ae505fa1f5516c85ae5295352"
+      }
+    },
+    {
+      "city": "Lublin",
+      "year": 2023,
+      "id": "S2B_T34UFB_20230705T092902_L2A",
+      "date": "2023-07-05",
+      "cloud": 13.233364,
+      "collection": "sentinel-2-c1-l2a",
+      "full": true,
+      "priority": true,
+      "hashes": {
+        "scl": "73bc5396cb12ba4504171293ec721af103094ff7f88cf2e9999af8029af5935e",
+        "blue": "c38bf31ebffea1e83a808fa518f5f71080bb48ad7558ba3d16e51a71baf75047",
+        "green": "b1f0a429cf456ae6b5d516c2fef28f41e5981a6d613967eb833dd9a1ea351b38",
+        "red": "3180dc1c539b5ea06398eda6f777306ecc02c869d7223f348f21137e9b248f07",
+        "nir": "3934c8822528694466d7dadfe6973e138172709f0025de6ba64acd3668a6c7c4",
+        "swir16": "7cebfc93c0905185d849a655e6510da9e0a3fc8e1955e219eceafdf984b036bd",
+        "swir22": "6d6f0655ab8ca4cca6ad923f6ecb46fb99256370caf80b76cf0afa7cc350bf36"
+      }
+    },
+    {
+      "city": "Lublin",
+      "year": 2024,
+      "id": "S2B_T34UFB_20240709T092859_L2A",
+      "date": "2024-07-09",
+      "cloud": 4.142037,
+      "collection": "sentinel-2-c1-l2a",
+      "full": true,
+      "priority": true,
+      "hashes": {
+        "scl": "ec4bd8e23bf6ce9135b81c2a00ed9e016d2c54303fc84182b30f8b0eccdbf343",
+        "blue": "6d2dd184474ee6900d52a95ee8add75679aa0c9ef48b49c811d3e68d14d7817b",
+        "green": "fc232eed9e5709b1ae81425c47951c07d7681fc4955eb2c9bb35dba80d090e01",
+        "red": "84dfda2ee0f4b539775e1dbbfae9a7a038bd95d9f32e148ec701dc87da41aa4f",
+        "nir": "42c87b5ede645a9495683c52c6ddc90e67715566e6ca2c84716db25d1ff17e21",
+        "swir16": "ec23c6b90f91cb88897a5a8d9bf2588147ea7c704c188ed48571a7608f06739d",
+        "swir22": "1e6cbfe09a7e3bb9a526181f1894d8f89f6dae17b2e0d5c99dca2f3ea4c591c6"
+      }
+    },
+    {
+      "city": "Lublin",
+      "year": 2025,
+      "id": "S2A_T34UFB_20250701T093049_L2A",
+      "date": "2025-07-01",
+      "cloud": 0.453711,
+      "collection": "sentinel-2-c1-l2a",
+      "full": true,
+      "priority": true,
+      "hashes": {
+        "scl": "22577af8c837a8f55bda4ca22b82bcdcdc583a55d5235f406c82c41e8c936eba",
+        "blue": "bd7a03ff1d695cadcaa5c3dbeedd804936797973808aac228cd8937763ff5853",
+        "green": "661b95cbc84db0fdd98c922f31f40c686e1cdd43606c473be815751b0b690f44",
+        "red": "8301e5337b0d02201b4a5896cda2114c8bfca78612427aecaf61e7849d3d9059",
+        "nir": "e4254566b628149ccd97087612dfa1f54cf503fb5554b288116952ae4b4e9956",
+        "swir16": "bcad104fab2adab36f81fe0de898c11464775238d2c620a53781cebd606b5364",
+        "swir22": "d4f0d10812e77c6c10fa94b1c557861e1912948703f3180a06c74e57230f8e7c"
+      }
+    },
+    {
+      "city": "Rzeszów",
+      "year": 2020,
+      "id": "S2B_T34UEA_20200723T094453_L2A",
+      "date": "2020-07-23",
+      "cloud": 83.87391,
+      "collection": "sentinel-2-c1-l2a",
+      "full": true,
+      "priority": true,
+      "hashes": {
+        "scl": "dc0fe792454f0b81b62b91f032453a42a25b4d10bd2c2aaaba8a5add0f18062c",
+        "blue": "1db678da8638b7190192b689a3e3faa421ad0612bcd0491f68d144340a36701b",
+        "green": "c1a242a0369a475612d60fb83375ca644bbd11e1d30417b954b079a63c997bd6",
+        "red": "fd559b79481b36904697da4d88b89fb142c24897058def3b71fe9394243e6a4a",
+        "nir": "7f0a743c877a674dee000cd5d56cc4c8acee96ca5918ff16fb62200a2793ca42",
+        "swir16": "b0b8e595537596f9a117ee3c10c4d874682307c96f20a72be4a118d65e4aaf12",
+        "swir22": "1a2fed7f49881b5ce5d2ca949d1f4474892e869de1066b5bd071d8982d1513dc"
+      }
+    },
+    {
+      "city": "Rzeszów",
+      "year": 2021,
+      "id": "S2A_T34UEA_20210713T094349_L2A",
+      "date": "2021-07-13",
+      "cloud": 5.182903,
+      "collection": "sentinel-2-c1-l2a",
+      "full": true,
+      "priority": true,
+      "hashes": {
+        "scl": "52dc32895781b1294face6654d37d08d14ad71f66938c683dce45c5bc7f2831c",
+        "blue": "8365c17507b062b96c3ec7c82b975d150b5ad49fbb7404847d959f68c8f6e3a3",
+        "green": "ddf32ff1e32f0f78d19c0d4f1bb894b34f82293f277bd6902eaf50e868588b30",
+        "red": "607e06100bd6f1f9c5089d271e312cee2b2e7250fcd269202d2b7dc7245f56de",
+        "nir": "da20575052eaa00b55eb470e4e646e5629e168df1e6da369ebdad75e755faa12",
+        "swir16": "e3b7c6287e98b7b06152915da9e6e4e1474647d08981510a9d6fcbd6116891c7",
+        "swir22": "b6c9c607592f58165fc56ce844595f41e973c1c426d1a495753bda601767b789"
+      }
+    },
+    {
+      "city": "Rzeszów",
+      "year": 2022,
+      "id": "S2B_34UEA_20220620_0_L2A",
+      "date": "2022-06-20",
+      "cloud": 0.000218,
+      "collection": "sentinel-2-l2a",
+      "full": true,
+      "priority": true,
+      "hashes": {
+        "scl": "49b9672fadeda99bd18858cd4456b6d01b63bbf824d2176e4054b3a129ebcc76",
+        "blue": "9fc767fdcd3dc650dd69ecc5d3ccd15efd64b6ca36109a1d53dd6a7dd8cf490f",
+        "green": "05f0c2eb59035eef7bc009f5dfb2f234168763891c36ac35d5e97847cd9480d4",
+        "red": "f041e92e39d0aaba31be5a3cb9de6a4d9693ab71e2ecbc1e642b7b1d899b7eb6",
+        "nir": "83d07492e3573321d04dec2641f3ade00678ae6e39c51e17362c857457345667",
+        "swir16": "b31841c7c62db484701eedd359a67917a9c9dbb4cd537de7dea502ce6148e22d",
+        "swir22": "9b61de741bf7fc52f576c730f0b465c4b8b86356910cd24d3cc608a90b09943d"
+      }
+    },
+    {
+      "city": "Rzeszów",
+      "year": 2023,
+      "id": "S2B_T34UEA_20230715T092902_L2A",
+      "date": "2023-07-15",
+      "cloud": 10.894448,
+      "collection": "sentinel-2-c1-l2a",
+      "full": true,
+      "priority": true,
+      "hashes": {
+        "scl": "9f721e66a11aa710d0316e5f664f5e6fc609dba440fa927c3b1b18f46f947fc1",
+        "blue": "e4d39c18c9b43b37db29f4c6695c6451b4ba675a7f358473d67a1ab810af40fd",
+        "green": "8c4d2d23cc97481e7572b70dd78375c661d852d1b482b4810d1d452b3dfd6898",
+        "red": "87a6f913e9c090f6809cf3cb79d5444bc884871e17b33e4bbdf46fde4b7d4b02",
+        "nir": "662962d4542ec8393ee813e318f45d838eb66abec5f675d764b30349c52e2143",
+        "swir16": "de5b809492c3914ffa6e92ffad5889178044c40bea5abd03d15618b30d1ef3be",
+        "swir22": "ca757ed040105a1a13cfc50ee230addac334b0fc8142e5a7aa2ac970d730cfd1"
+      }
+    },
+    {
+      "city": "Rzeszów",
+      "year": 2024,
+      "id": "S2B_T34UEA_20240712T093838_L2A",
+      "date": "2024-07-12",
+      "cloud": 64.993495,
+      "collection": "sentinel-2-c1-l2a",
+      "full": true,
+      "priority": true,
+      "hashes": {
+        "scl": "ef8968423cd995c55dbab683e8eb29b0ae969bbcbcdd26856fcc0ef480739453",
+        "blue": "0bcb9088647b95584c95fd7ce0525281b2cdc317b79b72b0988d45bd26a7045e",
+        "green": "917abd87783fe4e0b6fac0c7b4ef9edf8dd43c8c50081b1b3ed8f2a74ce6537a",
+        "red": "c4a30adebf99229554e879b692eb146a8edf48b4e708c1e833c1291f3ec71322",
+        "nir": "4f71337431f33ecc9d6b77aed5b2474ff34983ce900f46d10bfe75c459b61621",
+        "swir16": "43fc4877181e1a406242da98d77691f4ae2497bea88a7186cdfa78d2e4ce73c1",
+        "swir22": "d5d7473f044a54518b89bd8369aa43d78203b18615ecde5c6fd3166790983bdc"
+      }
+    },
+    {
+      "city": "Rzeszów",
+      "year": 2025,
+      "id": "S2B_T34UEA_20250707T094034_L2A",
+      "date": "2025-07-07",
+      "cloud": 49.874327,
+      "collection": "sentinel-2-c1-l2a",
+      "full": true,
+      "priority": true,
+      "hashes": {
+        "scl": "e374eba27d0b41ddb2ff720e48d9c8b9be15d6adbc79e8bdd8351d7a708e3b2b",
+        "blue": "574b28c25bdb8242ba729419b06022c93b2e50e865c9987d85d100be340eddc7",
+        "green": "06634fd0ee0706697ed2c09bdbea7cfbc89c6005e8b729f428800d298821591a",
+        "red": "366531525ef946e1268b15afc418027b6079ac2d1012856b7afa4db9440b8cd7",
+        "nir": "b27715549f2adc1dce54e5248563ea3f4391d70faec78519ab38196341627d8c",
+        "swir16": "60b12f0514488342e1f3ce5bb6711120904977cf41aa05513fccde70bdf53e7e",
+        "swir22": "29538330962149cae917932ca2fa8b8d41c6c8bcd17cd4a4333b7404986c14fa"
+      }
+    },
+    {
+      "city": "Kraków",
+      "year": 2020,
+      "id": "S2A_T34UDA_20200701T095501_L2A",
+      "date": "2020-07-01",
+      "cloud": 0.683752,
+      "collection": "sentinel-2-c1-l2a",
+      "full": true,
+      "reference": true,
+      "hashes": {
+        "scl": "59e494dee48ad1b13ebf4adc375f08c05ee1d87a888009036e50c2d78471914e",
+        "blue": "9d802a4673e8c8f0e94eb6e5c9436c84ff639c6c0298208b05c83c1b603f3249",
+        "green": "639d2f8bd735f0ed51bfbe24540deab7082ccc806aff853db268b0278643c2e2",
+        "red": "dccf5772b487599474c0e57d26017056fa58c08bad6bfd1d41c5f1b24d96d8d4",
+        "nir": "b2938afd5d38fb1e96476881040117b465c42d51d1f28c07cdb5b6369359c775",
+        "swir16": "ee6699e912ad0bd9d37ff1703b940c60cf48e7db4af271ebc30bfe5176563b63",
+        "swir22": "02451e6b09595d606b4e57d432e4eacf91c578b3be389409b4227b3c4cd1e85f"
+      }
+    },
+    {
+      "city": "Kraków",
+      "year": 2025,
+      "id": "S2C_T34UDA_20250702T094650_L2A",
+      "date": "2025-07-02",
+      "cloud": 0.00082,
+      "collection": "sentinel-2-c1-l2a",
+      "full": true,
+      "reference": true,
+      "hashes": {
+        "scl": "3ce4ca0f17b8f4dfe121a918dccc58752252608d7e6317f4a5179be1316ec569",
+        "blue": "73fae1c8130010c24dd1234ea8dd060d4517eb35a3d22a40fe9dbd1f2715b3d4",
+        "green": "20cfe75dafa0a6930fcdbf0661552873cb99accc89689f4d5c915d6b96915199",
+        "red": "695dd4a0cf1a8a96a4d4a13d99ea6a18e3afac18e18e913b56ecb3c2864da560",
+        "nir": "305982abbc62655a9a11ca293a3cf0a2fba8074f14cd542c8c77811883857362",
+        "swir16": "7602e47675dfd763c21aee3bd97f481d0975e145d1d6a0da3a8996a785642fef",
+        "swir22": "a210b8763fb2fa1a64899f8104949e4ad6caa08aac47ba0330204e7e1bd614a0"
+      }
+    },
+    {
+      "city": "Rzeszów",
+      "year": 2020,
+      "id": "S2B_T34UEA_20200822T094034_L2A",
+      "date": "2020-08-22",
+      "cloud": 0.037429,
+      "collection": "sentinel-2-c1-l2a",
+      "full": true,
+      "reference": true,
+      "hashes": {
+        "scl": "ded1e2b5e75adbaa2ec8502607960b9601d1a6279c13a8c2d0356125f1a2b819",
+        "blue": "e39756671d3b25ffcb0a3c83cdaf1d9f86c7ed54781c389e4c6d526cce701540",
+        "green": "fdb4474be6458255ff15794364171cefe7aead34876f9c634aaa76e01baed910",
+        "red": "80c3ae6d7273fb19bbbb2cdd8bc18e36605be96f28abe6a3f62f87feb48396e4",
+        "nir": "da0a6e47fb7d61a6a3f518e5893118f6313148d9a548e67e296f3b7774e15aba",
+        "swir16": "84b0463c40b1056f65a9453e5e7ccb2cf3bb8d96adc4e7418f1cf55d8abd0988",
+        "swir22": "d277c9f30c51c2d101923b30a3ba28cf8356e885a3e77c1d2ca7941f0a459e87"
+      }
+    },
+    {
+      "city": "Rzeszów",
+      "year": 2025,
+      "id": "S2A_T34UEA_20250813T094043_L2A",
+      "date": "2025-08-13",
+      "cloud": 0.000846,
+      "collection": "sentinel-2-c1-l2a",
+      "full": true,
+      "reference": true,
+      "priority": false,
+      "hashes": {
+        "scl": "c029491e5c9aa1fe68ed634aec3658feb67d9b1e649baeab33e1c88c8746004e",
+        "blue": "41f35658bdb43d58dfbf02a403511a7a0361e0770df324b5b3b62eb749d234bf",
+        "green": "22c345e269afa9b2b547501a6bb628986cd100606d60bfea9cb24b5c37dd1dec",
+        "red": "0ffe7bb1e85ad202c8e1f581ae02f7c40d1c2615a2a73e46a45ae17875d8bdfe",
+        "nir": "ce7157f60b1e034a3842d1812436ac6610d2b86b984d0a42a321e1df914fcf29",
+        "swir16": "dab6b351ea977d486e30fb1d8d9a85c2600bacbdcf2a1b690299047e9472f634",
+        "swir22": "7f5ceec70b4cdb1841665a0e67d1b2254bd3c694e8d4d3e3261a6c871d3791c1"
+      }
+    },
+    {
+      "city": "Wrocław",
+      "year": 2022,
+      "id": "S2A_33UXS_20220601_0_L2A",
+      "date": "2022-06-01",
+      "cloud": 33.113515,
+      "collection": "sentinel-2-l2a",
+      "full": true,
+      "reference": false,
+      "priority": false,
+      "hashes": {
+        "scl": "830f7defae1cada5fea19856f86ead97212da0afeec049b27dfeb7eaffc39f4f",
+        "blue": "473ad97f6085668585a4d74db9cfdb4c03c8ecd45c1b8d0d73c1ef5ca5fef5f3",
+        "green": "1848a6caedceef83de1008abd80cbd2aa7b7341770cda41d912da9aef9b9cd74",
+        "red": "987dd3ceb9260a80e2d4a70c894db867afd867116a6ca1de97b3629a131e0a4a",
+        "nir": "47638c923367f94f55b780ad10652f8520a5a390c583aefe32bc7aa80c5d5516",
+        "swir16": "fbf5f261f759569e7fb8425a7a5f6b5d90dcbde281be145173a9076997e62705",
+        "swir22": "3d67847c43d1025cf09f0d061dc4827d139b9c440c8abe7e688735b04cd43ab0"
+      }
+    }
+  ]
+}
