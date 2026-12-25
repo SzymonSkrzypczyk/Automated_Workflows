@@ -15,6 +15,21 @@ Open [localhost:8050](http://localhost:8050). The first build needs internet acc
 
 **Storage.** The default workspace is `D:/Automated_Workflows`. Docker image layers use Docker's configured storage. To change the workspace, define an absolute `URBAN_DATA` in a local `.env` before starting Compose. On Linux or macOS use a native path such as `URBAN_DATA=/home/user/urban-data`. The app reads that mount in read-only mode. Processing writes to it. Run one pipeline command at a time.
 
+## Satellite viewer and downloads
+
+Choose a city in **Overview** or a summer in **Maps**. Drag the divider to compare the acquisition with NDVI, NDBI or MNDWI. Select the image labels to isolate a layer. **Split** restores the divider and **Expand** reveals the full extent. Keyboard users can focus the divider and use arrows, Home and End. Escape closes the expanded view. **Infrared** maps near-infrared, red and green to the display channels, so healthy vegetation often appears red. **Change** also compares two acquisition dates directly.
+
+The bundled release includes all 54 accepted city-years. No extra satellite downloads, API keys or tile services are required for browsing or PNG export.
+
+| Download | Contents | Availability |
+| --- | --- | --- |
+| Download scene | Natural colour and infrared PNGs on the 10 m grid, plus the active colourized index PNG on the 20 m grid | Offline snapshot and local releases |
+| GeoTIFF | Five georeferenced layers with full precision, including three indices, SCL and the validity mask | After a local rebuild, with a matching verified raster and receipt |
+| Compare CSV | Selected cities in the displayed order, scene IDs, coverage, index means, medians, standard deviations, counts and six reflectance means | Offline snapshot and local releases |
+| QC centre | HTML report, JSON evidence and the full observation CSV | Offline snapshot and local releases |
+
+PNG files are display products. Use the GeoTIFF for spatial calculations. The browser controls where exported files are saved. To keep them on D:, select a D: folder in browser download preferences. The processing workspace configuration applies separately.
+
 ## Reproduce, check and update
 
 Run these commands from this directory. The web service reads one verified release at startup. Restart it after publishing to see a new release.
@@ -37,7 +52,7 @@ A baseline rebuild or discovery sets the active release back to 2020–2025. Ear
 - [Pinned scenes and input checksums](config/scenes.lock.json), [QC thresholds](config/qc.json) and [city centres](config/cities.json)
 - [Observation table](snapshot/observations.csv), [QC report](snapshot/report.html) and [machine-readable evidence](snapshot/report.json)
 
-The workspace contains STAC items in `stac/`, small native windows and receipts in `inputs/`, intermediate inventories in `cache/`, and the SQLite history in `catalogue/urban.sqlite`. Each directory under `rasters/` contains a full-resolution five-layer GeoTIFF and measurement receipt. The band order is NDVI, NDBI, MNDWI, SCL, validity. Each `published/<run>/` contains the JSON, HTML, CSV, preview arrays and SHA-256 manifest. The active pointer is `published/current.json`. Summary reports and failure notices are in `reports/`. Before the first rebuild, offline QC and replay write standalone reports under `reports/snapshot-qc` and `reports/snapshot-replay`.
+The workspace contains STAC items in `stac/`, small native windows and receipts in `inputs/`, intermediate inventories in `cache/`, and the SQLite history in `catalogue/urban.sqlite`. Each directory under `rasters/` contains a full-resolution five-layer GeoTIFF and measurement receipt. The band order is NDVI, NDBI, MNDWI, SCL, validity. Each `published/<run>/` contains the JSON, HTML, CSV, preview arrays, per-scene image archives and SHA-256 manifest. The active pointer is `published/current.json`. Summary reports and failure notices are in `reports/`. Before the first rebuild, offline QC and replay write standalone reports under `reports/snapshot-qc` and `reports/snapshot-replay`.
 
 To change QC thresholds, edit the configuration, rebuild the image with `docker compose build web`, run `pipeline qc` through Compose and recreate the web service with `docker compose up -d`. Reassessment uses stored measurements. A policy change requires an initial local rebuild. Changing the seasonal window also warrants a fresh discovery to optimize the chosen dates.
 

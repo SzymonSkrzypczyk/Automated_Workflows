@@ -4,6 +4,7 @@ import numpy as np
 import plotly.graph_objects as go
 from dash import dcc, html
 
+from pipeline.imagery import SCALES as INDEX_SCALES
 from pipeline.publication import current, verify_bundle
 from pipeline.settings import CITIES, FALLBACK, ROOT, load
 from pipeline.settings import DATA as WORK
@@ -17,11 +18,8 @@ DATA["cases"].extend(FAILED)
 ROWS = DATA["observations"]
 YEARS = DATA["years"]
 COLORS = {"NDVI": "#18805d", "NDBI": "#ba6130", "MNDWI": "#2871ba"}
-LABELS = {"NDVI": "Vegetation", "NDBI": "Built-up signal", "MNDWI": "Water signal"}
 SCALES = {
-    "NDVI": ["#824d31", "#e3c690", "#f7f3dd", "#82c981", "#005437"],
-    "NDBI": ["#205844", "#90bd90", "#faf2d8", "#e9884a", "#953919"],
-    "MNDWI": ["#784a34", "#ddb676", "#faf5e8", "#80cee7", "#125691"],
+    **INDEX_SCALES,
     "change": ["#912f53", "#ef9877", "#faf7ec", "#6ac1ac", "#075655"],
     "scl": [
         "#111",
@@ -65,7 +63,11 @@ def metric(label, value, detail=""):
 
 def link(row):
     return (
-        dcc.Link("Inspect ↗", href="/qc?attempt=" + row["attempt"])
+        dcc.Link(
+            "Inspect",
+            title=f"Inspect QC for {row['city']} on {row['date']}",
+            href="/qc?attempt=" + row["attempt"],
+        )
         if row.get("attempt")
         else "—"
     )
@@ -97,11 +99,11 @@ def chart(fig, h=340, custom=False):
             template="plotly_white",
             margin=dict(t=15, l=42, r=16, b=42),
             legend=dict(orientation="h", y=-0.18),
-            font=dict(family="Arial", color="#405b59"),
+            font=dict(family="Source Sans 3, sans-serif", size=14, color="#394f49"),
             hovermode="closest",
         )
         fig.update_yaxes(gridcolor="#e8eeed")
-    fig.update_layout(height=h, autosize=True)
+    fig.update_layout(height=h, autosize=True, paper_bgcolor="rgba(0,0,0,0)")
     return dcc.Graph(
         figure=fig,
         config={"displaylogo": False, "responsive": True, "displayModeBar": "hover"},

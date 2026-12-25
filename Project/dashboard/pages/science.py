@@ -1,11 +1,20 @@
-import plotly.graph_objects as go
-from dash import html
+from urllib.parse import urlencode
 
+import plotly.graph_objects as go
+from dash import dcc, html
+
+from dashboard.components.viewer import (
+    exports,
+    focus_scene,
+    gallery,
+    legend,
+    swipe,
+    url,
+)
 from dashboard.components.views import (
     COLORS,
     DATA,
     FAILED,
-    LABELS,
     MAP_NOTE,
     ROWS,
     YEARS,
@@ -35,7 +44,7 @@ def accepted(cities, year=None):
     ]
 
 
-def overview(idx):
+def overview(idx, selected):
     latest = []
     notices = [
         html.Li(
@@ -55,72 +64,91 @@ def overview(idx):
     clear = sum(r["clear"] for r in latest)
     good = len(accepted(CITIES))
     held = sum(r["state"] != "accepted" for r in DATA["cases"])
-    cards = grid(
-        metric("Urban cores", len(latest), "Latest usable summers"),
-        metric("Accepted summers", f"{good} / {len(ROWS)}", "Across all cities"),
-        metric(
-            "Clear coverage",
-            f"{clear / total:.2%}" if total else "—",
-            f"{clear:,} of {total:,} pixels",
-        ),
-        metric("Held attempts", held, "Open evidence in QC centre"),
-        cls="metrics",
-    )
+    if not latest:
+        return [
+            html.Ul(notices),
+            note("No accepted observations. Check the QC centre."),
+        ]
+    chosen = next((r for r in latest if r["city"] == selected), latest[0])
     ranking = []
-    peak = max((abs(r["stats"][idx]["mean"]) for r in latest), default=0) or 1
-    for i, r in enumerate(latest, 1):
-        m = r["stats"][idx]["mean"]
-        bar = html.Div(
-            [
-                html.I(
-                    style={
-                        "width": f"{100 * abs(m) / peak}%",
-                        "background": COLORS[idx],
-                    }
-                )
-            ],
-            className="bar",
+    scale = max(abs(r["stats"][idx]["mean"]) for r in latest) or 1
+    for r in latest:
+        mean = r["stats"][idx]["mean"]
+        thumb = (
+            html.Img(src=url(r, "rgb"), alt="", width=44, height=36)
+            if gallery(r)
+            else None
+        )
+        name = dcc.Link(
+            [thumb, r["city"]],
+            href="/?" + urlencode({"scene": r["city"]}),
+            title="View " + r["city"],
+            className="city-name" + (" selected" if r == chosen else ""),
+        )
+        marker = html.I(
+            style={"width": f"{100 * abs(mean) / scale}%", "background": COLORS[idx]}
+        )
+        score = html.Div(
+            [html.Div(marker, className="bar"), html.B(f"{mean:+.3f}")],
+            className="score",
         )
         ranking.append(
             [
-                html.Span(f"{i:02}", className="rank"),
-                html.B(r["city"]),
-                html.Div([bar, html.B(f"{m:+.3f}")], className="score"),
-                html.Div([stamp(r), html.Small(f"{age(r):,} days ago")]),
+                name,
+                score,
+                html.Time([stamp(r), html.Small(f"{age(r):,} days ago")]),
                 f"{r['fraction']:.2%}",
                 link(r),
             ]
         )
     return [
-        cards,
         html.Ul(notices) if notices else None,
         grid(
+            focus_scene(chosen, idx),
+            html.Section(
+                [
+                    html.H2("Latest accepted observations"),
+                    table(["City", idx + " mean", "Acquired", "Clear", "QC"], ranking),
+                    note(
+                        "Select a city, then drag the divider to compare imagery with the index. Expand shows the full scene."
+                    ),
+                ],
+                className="ledger",
+            ),
+            cls="overview",
+        ),
+        html.Div(
+            [
+                html.Span(f"{good} of {len(ROWS)} city-summers accepted"),
+                html.Span(
+                    f"{clear / total:.2%} clear across the latest scenes ({clear:,} of {total:,} pixels)"
+                ),
+                dcc.Link(
+                    f"{held} held attempt" + ("s" if held != 1 else ""), href="/qc"
+                ),
+            ],
+            className="audit-line",
+        ),
+        grid(
             panel(
-                "Poland",
+                "Study areas",
                 country(latest, idx),
                 note(f"Marker size increases with mean {idx} · Natural Earth"),
                 cls="map",
             ),
             panel(
-                "Latest accepted observations",
-                table(["", "City", idx + " mean", "Acquired", "Clear", "QC"], ranking),
+                "Summer profiles",
+                traces(list(CITIES), idx),
                 note(
-                    f"{LABELS[idx]} · Unitless means over sampled urban cores. Bar length shows magnitude."
+                    "Each point represents one accepted summer. Diamonds mark legacy imagery."
                 ),
             ),
             cls="split",
         ),
-        panel(
-            "Summer profiles",
-            traces(list(CITIES), idx),
-            note(
-                "Each point represents one accepted summer. An asterisk marks legacy imagery."
-            ),
-        ),
     ]
 
 
-def compare(cities, year, idx, sort):
+def ranked(cities, year, idx, sort):
     rows = accepted(cities, year)
     rows.sort(
         key=lambda r: (
@@ -129,6 +157,11 @@ def compare(cities, year, idx, sort):
             else (-r["fraction"] if sort == "Coverage" else -r["stats"][idx]["mean"])
         )
     )
+    return rows
+
+
+def compare(cities, year, idx, sort):
+    rows = ranked(cities, year, idx, sort)
     if not rows:
         return [note("No accepted observations for this selection.")]
     names = [r["city"] for r in rows]
@@ -136,10 +169,13 @@ def compare(cities, year, idx, sort):
     for k in INDICES:
         bars.add_bar(
             name=k,
-            x=names,
-            y=[r["stats"][k]["mean"] for r in rows],
+            y=names,
+            orientation="h",
+            x=[r["stats"][k]["mean"] for r in rows],
             marker_color=COLORS[k],
         )
+    bars.update_yaxes(autorange="reversed", automargin=True)
+    bars.update_xaxes(zerolinecolor="#879993")
     heat = go.Figure(
         go.Heatmap(
             x=list(INDICES),
@@ -155,8 +191,8 @@ def compare(cities, year, idx, sort):
     heat.update_layout(yaxis=dict(autorange="reversed", automargin=True))
     return [
         grid(
-            panel("Mean spectral indices", chart(bars, 390)),
-            panel("City profiles", chart(heat, 390)),
+            panel("Mean spectral indices", chart(bars, 440)),
+            panel("City profiles", chart(heat, 440)),
         ),
         panel(
             idx + " ranking",
@@ -197,6 +233,38 @@ def compare(cities, year, idx, sort):
 
 def spatial(cities, year, layer, overlay):
     rows = accepted(cities, year)
+    if overlay == "swipe" and rows:
+        return [
+            html.Div(
+                [
+                    note(
+                        "Move the divider or use the arrow keys. Select Infrared to highlight vegetation in red."
+                    ),
+                    legend(layer),
+                ],
+                className="guide",
+            ),
+            grid(
+                *[
+                    html.Section(
+                        [
+                            html.Div(
+                                [html.H2(r["city"]), html.Span(stamp(r)), link(r)],
+                                className="scene-head",
+                            ),
+                            swipe(r, layer),
+                            details(r, layer),
+                        ],
+                        className="scene",
+                    )
+                    for r in rows
+                ],
+                cls="gallery",
+            ),
+            note(
+                "10 m satellite composites and 20 m index colours. Select Index only for pixel coordinates and values."
+            ),
+        ]
     return [
         note(MAP_NOTE),
         grid(
@@ -317,17 +385,24 @@ def change(city, base, target, idx):
             cls="metrics",
         ),
         grid(
-            panel(stamp(a), raster(a, idx), link(a)),
-            panel(stamp(b), raster(b, idx), link(b)),
+            panel(stamp(a), raster(a, idx), link(a), exports(a, idx)),
+            panel(stamp(b), raster(b, idx), link(b), exports(b, idx)),
             panel("Paired difference", raster(a, idx, diff=b)),
             cls="three",
         ),
         note(MAP_NOTE),
-        panel(
-            "Distribution on common pixels",
-            chart(fig),
-            note(
-                "End bins include tails beyond ±0.5. Display saturation does not affect statistics."
+        grid(
+            panel(
+                city + " · satellite comparison",
+                swipe(a, idx, other=b, compact=True),
+                note(stamp(a) + " and " + stamp(b)),
+            ),
+            panel(
+                "Distribution on common pixels",
+                chart(fig),
+                note(
+                    "End bins include tails beyond ±0.5. Display saturation does not affect statistics."
+                ),
             ),
         ),
     ]

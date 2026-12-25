@@ -28,6 +28,14 @@ Reproject SCL by nearest neighbour. Keep vegetation (4), nonvegetated ground (5)
 
 The validity mask describes six-band availability. Each index can lose further pixels at near-zero denominators. The out-of-range denominator is the finite count of that index. Values outside ±1 remain in the measurements. The visual colour scale saturates at ±1 for indices and ±0.4 for differences. Standard deviation is the population standard deviation. Change distributions use bins of width 0.025 and collect the tails in the end bins. Each preview retains one original sample per 3 × 3 block. Differences use matched sample positions. All reported statistics, counts and histograms use full resolution.
 
+## Satellite display products
+
+Each published observation includes a ZIP with two WebP composites and three indexed PNGs. The composites use verified red, green, blue and near-infrared subsets from the same acquisition as the indices. They share the edges of the EPSG:32634 grid with two 10 m cells along each 20 m edge. The RGB and near-infrared views keep visible cloud context. The spectral indices retain the scientific validity mask. Grey denotes missing pixels. Overview and Change initially show a centre crop. Expand reveals the whole study area.
+
+A fixed reflectance stretch uses 0.012–0.285 for visible bands and 0.01–0.50 for near-infrared, clipped for display and raised to the power 0.70. WebP quality is 85. PNG export decodes these composites. Colourized indices use 81 steps from −1 to +1. The separate pixel inspector still samples every third row and column of the original floating-point array. Archive hashes are checked before serving. Only accepted, selected observations are eligible for scene downloads.
+
+The offline interface bundles Source Serif 4 and Source Sans 3 from Fontsource Variable 5.3.2. The font licence files are included alongside the Latin and Latin Extended subsets in `dashboard/assets/fonts/`.
+
 ## Reproduction checks
 
 From the repository's Project directory, build the image and run `docker compose run --rm pipeline rebuild`. Compare the release named by the workspace's `published/current.json` against the [bundled evidence](../snapshot/report.json). Compare input hashes, raster hashes, statistics, paired counts and QC decisions. Run IDs and creation timestamps are generated at publication.

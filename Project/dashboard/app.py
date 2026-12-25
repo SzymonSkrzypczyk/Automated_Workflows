@@ -7,13 +7,15 @@ from urllib.parse import parse_qs, urlencode
 from dash import Dash, Input, Output, dcc, html
 from flask import abort, request, send_file
 
+from dashboard.components.viewer import scene_file
 from dashboard.components.views import DATA, FOLDER, YEARS, note
 from dashboard.pages.qc import CASES, name, qc
-from dashboard.pages.science import accepted, change, compare, overview, spatial, trend
-from pipeline.settings import CITIES, INDICES
+from dashboard.pages.science import change, compare, overview, ranked, spatial, trend
+from pipeline.settings import CFG, CITIES, INDICES
 
 app = Dash(__name__, title="Urban Atlas · Poland", update_title=None)
 server = app.server
+server.add_url_rule("/scene/<attempt>/<layer>", view_func=scene_file)
 PAGES = {
     "/": ("Overview", "Urban surface profiles"),
     "/compare": ("Compare", "Compare cities"),
@@ -52,16 +54,22 @@ def field(key, title, options, value, multi=False):
 app.layout = html.Div(
     [
         dcc.Location(id="url", refresh=False),
+        html.A("Skip to content", href="#main", className="skip"),
         html.Header(
             html.Div(
                 [
                     dcc.Link(
-                        [html.Span("◈", className="glyph"), "Urban Atlas"],
+                        [
+                            html.Img(
+                                src="/assets/atlas.svg", alt="", width=32, height=32
+                            ),
+                            "Urban Atlas",
+                        ],
                         href="/",
                         className="brand",
                     ),
                     html.Nav(id="nav"),
-                    html.Span("PL  /  Sentinel-2", className="sensor"),
+                    html.Span("Sentinel-2 L2A", className="sensor"),
                 ],
                 className="wrap header",
             )
@@ -72,15 +80,25 @@ app.layout = html.Div(
                     [
                         html.Div(
                             [
-                                html.Small(
-                                    f"POLAND   /   SUMMER {min(YEARS)}–{max(YEARS)}",
-                                    className="eyebrow",
-                                ),
                                 html.H1(id="title"),
+                                html.P(
+                                    f"Poland · {len(CITIES)} urban cores · Summers {min(YEARS)}–{max(YEARS)}"
+                                ),
                             ]
                         ),
                         dcc.RadioItems(
-                            list(INDICES), "NDVI", id="index", className="switch"
+                            [
+                                {
+                                    "label": html.Span([html.B(k), html.Small(t)]),
+                                    "value": k,
+                                }
+                                for k, t in zip(
+                                    INDICES, ("Vegetation", "Built-up", "Water")
+                                )
+                            ],
+                            "NDVI",
+                            id="index",
+                            className="switch",
                         ),
                     ],
                     className="headline",
@@ -100,12 +118,13 @@ app.layout = html.Div(
                             [
                                 {"label": v, "value": k}
                                 for k, v in [
-                                    ("None", "None"),
+                                    ("swipe", "Satellite swipe"),
+                                    ("None", "Index only"),
                                     ("scl", "Scene classes"),
                                     ("valid", "Valid pixels"),
                                 ]
                             ],
-                            "None",
+                            "swipe",
                         ),
                         field(
                             "attempt",
@@ -113,7 +132,7 @@ app.layout = html.Div(
                             [{"label": name(r), "value": r["attempt"]} for r in CASES],
                             CASES[0]["attempt"],
                         ),
-                        html.A("↓  CSV", id="download", download=""),
+                        html.A("Download CSV", id="download", download=""),
                     ],
                     className="filters",
                 ),
@@ -129,6 +148,8 @@ app.layout = html.Div(
                 ),
             ],
             className="wrap",
+            id="main",
+            tabIndex=-1,
         ),
     ]
 )
@@ -177,8 +198,9 @@ def route(path, query):
     Input("url", "pathname"),
     Input("index", "value"),
     *[Input(k, "value") for k in fields],
+    Input("url", "search"),
 )
-def view(path, index, cities, city, base, year, sort, overlay, attempt):
+def view(path, index, cities, city, base, year, sort, overlay, attempt, query=""):
     if path in ("/compare", "/trends", "/spatial") and not cities:
         return note("Select at least one city.")
     pages = {
@@ -188,17 +210,20 @@ def view(path, index, cities, city, base, year, sort, overlay, attempt):
         "/change": lambda: change(city, base, year, index),
         "/qc": lambda: qc(attempt),
     }
-    return pages.get(path, lambda: overview(index))()
+    scene = parse_qs((query or "").lstrip("?")).get("scene", ["Warszawa"])[0]
+    return pages.get(path, lambda: overview(index, scene))()
 
 
 @app.callback(
     Output("download", "href"),
     Input("cities", "value"),
     Input("year", "value"),
+    Input("index", "value"),
+    Input("sort", "value"),
 )
-def download_url(cities, year):
+def download_url(cities, year, index, sort):
     return "/comparison.csv?" + urlencode(
-        {"city": cities or [], "year": year}, doseq=True
+        {"city": cities or [], "year": year, "index": index, "sort": sort}, doseq=True
     )
 
 
@@ -206,7 +231,13 @@ def download_url(cities, year):
 def download():
     cities = request.args.getlist("city")
     year = request.args.get("year", type=int)
-    if year not in YEARS:
+    index = request.args.get("index", "NDVI")
+    sort = request.args.get("sort", "Index")
+    if (
+        year not in YEARS
+        or index not in INDICES
+        or sort not in ("Index", "City", "Coverage")
+    ):
         abort(400)
     buf = io.StringIO()
     out = csv.writer(buf)
@@ -220,9 +251,13 @@ def download():
             "tile_cloud_pct",
             "attempt",
             *INDICES,
+            "scene_id",
+            "valid_fraction",
+            *CFG["bands"],
+            *[f"{k}_{m}" for k in INDICES for m in ("median", "std", "n")],
         ]
     )
-    for r in accepted(cities or [], year):
+    for r in ranked(cities, year, index, sort):
         out.writerow(
             [
                 r[k]
@@ -237,6 +272,8 @@ def download():
                 )
             ]
             + [r["stats"][k]["mean"] for k in INDICES]
+            + [r["id"], r["fraction"], *[r["bands"][b] for b in CFG["bands"]]]
+            + [r["stats"][k][m] for k in INDICES for m in ("median", "std", "n")]
         )
     return send_file(
         io.BytesIO(buf.getvalue().encode("utf-8-sig")),
